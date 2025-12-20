@@ -371,12 +371,21 @@ public class StabilizationDevice : Interactable
         {
             MinigamePopup.Instance.ShowSuccess(successMessage);
         }
-        
-        // 플레이어 이동 재개
-        if (currentPlayer != null)
+
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.SetCanMove(true);
+        }
+        else if (currentPlayer != null)
         {
             currentPlayer.SetCanMove(true);
         }
+        
+        // 플레이어 이동 재개
+        /*if (currentPlayer != null)
+        {
+            currentPlayer.SetCanMove(true);
+        }*/
         
         // 카메라 쉐이크 중지
         if (CameraShake.Instance != null)
@@ -394,6 +403,7 @@ public class StabilizationDevice : Interactable
             Debug.LogWarning("[StabilizationDevice] LossManager를 찾을 수 없습니다!");
         }
         
+        Time.timeScale = 1f;
         // 장치 비활성화 또는 파괴 효과
         OnDeviceBroken();
     }

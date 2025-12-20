@@ -114,9 +114,19 @@ public class StageManager : MonoBehaviour
             return;
         }
 
+        if (LossManager.Instance != null)
+        {
+            Debug.Log($"[StageManager] Scene{currentStageIndex + 1} 종료 - 상실 선택 화면 표시");
+            LossManager.Instance.ShowLossSelection();
+        }
+        else
+        {
+            Debug.LogWarning("[StageManager] LossManager를 찾을 수 없어 바로 다음 스테이지로 이동합니다.");
+            LoadNextStage();
+        }
         // Scene1에서는 바로 다음 스테이지로 이동 (상실 선택 없음)
         // Scene2부터 Scene5까지는 상실 선택 화면 표시
-        if (currentStageIndex >= 1 && currentStageIndex < stageOrder.Count)
+        /*if (currentStageIndex >= 1 && currentStageIndex < stageOrder.Count)
         {
             Debug.Log($"[StageManager] Scene{currentStageIndex + 1}에서 Scene{currentStageIndex + 2}로 이동 - 상실 선택 화면 표시");
             if (LossManager.Instance != null)
@@ -133,7 +143,8 @@ public class StageManager : MonoBehaviour
         {
             Debug.Log($"[StageManager] 바로 다음 스테이지로 이동 (현재 인덱스: {currentStageIndex})");
             LoadNextStage();
-        }
+        }*/
+
     }
 
     /// <summary>

@@ -311,10 +311,15 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
                         selectionButtons[i].SetActive(true);
                         buttonTexts[i].text = options[i];
                         Debug.Log($"[LossManager] 버튼 {i} 설정: {options[i]}");
+
+                        int index = i; // 클로저 이슈 방지를 위한 로컬 변수 복사
+                        UnityEngine.UI.Button btn = selectionButtons[index].GetComponent<UnityEngine.UI.Button>();
+                        btn.onClick.RemoveAllListeners(); // 기존 리스너 제거 (중복 방지)
+                        btn.onClick.AddListener(() => OnSelectionOption(index));
                     }
                 }
             }
-            else
+            /*else
             {
                 Debug.LogError("[LossManager] selectionButtons 또는 buttonTexts가 할당되지 않았습니다. Inspector에서 확인하세요.");
             }
@@ -325,17 +330,13 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
             {
                 dialogueCanvas.SetActive(false);
                 Debug.Log("[LossManager] DialogueCanvas 숨김");
-            }
+            }*/
             
             // 플레이어 이동 비활성화
             if (PlayerController.Instance != null)
             {
                 PlayerController.Instance.SetCanMove(false);
             }
-        }
-        else
-        {
-            Debug.LogError("[LossManager] ChoicePanel을 찾을 수 없습니다. PersistentScene에 ChoiceCanvas가 있는지 확인하세요.");
         }
     }
 
@@ -353,9 +354,19 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
         choicePanel.SetActive(false);
 
-        StageManager.Instance.LoadNextStage();
+        if (StageManager.Instance != null)
+        {
+            StageManager.Instance.LoadNextStage();
+        }
+
+    // 플레이어 이동 제한 해제
+    if (PlayerController.Instance != null)
+    {
+        PlayerController.Instance.SetCanMove(true);
+    }
+        //StageManager.Instance.LoadNextStage();
         
-        if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
+        //if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
     }
     
     public void LoseSpeed()
