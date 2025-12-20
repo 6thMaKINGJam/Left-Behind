@@ -105,6 +105,8 @@ public class StageManager : MonoBehaviour
     /// </summary>
     public void ProceedNext()
     {
+        Debug.Log($"[StageManager] ProceedNext() 호출됨. 현재 인덱스: {currentStageIndex}");
+        
         // IntroScene에서는 LoadFirstStage를 사용해야 함
         if (currentStageIndex < 0)
         {
@@ -112,9 +114,11 @@ public class StageManager : MonoBehaviour
             return;
         }
 
+        // Scene1에서는 바로 다음 스테이지로 이동 (상실 선택 없음)
         // Scene2부터 Scene5까지는 상실 선택 화면 표시
         if (currentStageIndex >= 1 && currentStageIndex < stageOrder.Count)
         {
+            Debug.Log($"[StageManager] Scene{currentStageIndex + 1}에서 Scene{currentStageIndex + 2}로 이동 - 상실 선택 화면 표시");
             if (LossManager.Instance != null)
             {
                 LossManager.Instance.ShowLossSelection();
@@ -127,6 +131,7 @@ public class StageManager : MonoBehaviour
         }
         else
         {
+            Debug.Log($"[StageManager] 바로 다음 스테이지로 이동 (현재 인덱스: {currentStageIndex})");
             LoadNextStage();
         }
     }

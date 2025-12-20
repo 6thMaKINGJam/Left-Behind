@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections; 
 
 public class PlayerController : MonoBehaviour
 {
@@ -7,158 +8,158 @@ public class PlayerController : MonoBehaviour
     
     [Header("이동 설정")]
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float acceleration = 10f;
-    [SerializeField] private float deceleration = 10f;
+    [SerializeField] private float gridSize = 1f; // 한 칸의 크기
     
     private Vector2 moveInput;
-    private Vector2 currentVelocity;
+    private bool isMoving = false; // 현재 이동 중인지 확인
+
+
+    
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
-    private float speedMul = 1f; //속도에 곱할 값 (속도 감소 함수에서 씀)
+    private float speedMul = 1f; 
     
     [Header("상호작용 설정")]
     [SerializeField] private float interactionRange = 1f;
     [SerializeField] private LayerMask interactableLayer;
+    [SerializeField] private LayerMask obstacleLayer; // 장애물 레이어 추가
     
     private Interactable currentInteractable;
     private bool canMove = true;
     
     void Awake()
     {
-        // 싱글톤 패턴: 이미 Player 인스턴스가 있으면 새로 생성된 것을 파괴
-        if (Instance == null)
+        if (Instance == null) { Instance = this; DontDestroyOnLoad(gameObject); }
+        else { Destroy(gameObject); return; }
+    }
+    
+   void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (rb != null)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            rb.gravityScale = 0;
+            rb.freezeRotation = true;
+            rb.isKinematic = true;
         }
         else
         {
-            Destroy(gameObject);
-            return;
+            Debug.LogError("[PlayerController] Rigidbody2D를 찾을 수 없습니다!");
         }
-    }
-    
-    void Start()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        if (rb == null)
+
+        if (animator == null)
         {
-            rb = gameObject.AddComponent<Rigidbody2D>();
+            Debug.LogWarning("[PlayerController] Animator를 찾을 수 없습니다. 애니메이션이 작동하지 않을 수 있습니다.");
         }
-        rb.gravityScale = 0;
-        rb.freezeRotation = true;
-        
-        animator = GetComponent<Animator>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        
-        // 씬 전환 시 카메라가 Player를 따라가도록 설정
+
         SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-    
-    void OnDestroy()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-    
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        // IntroScene에서는 Player 비활성화
-        if (scene.name == "IntroScene")
-        {
-            gameObject.SetActive(false);
-            return;
-        }
-        
-        // 다른 씬에서는 Player 활성화
-        if (!gameObject.activeSelf)
-        {
-            gameObject.SetActive(true);
-        }
-        
-        // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
-        CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
-        if (cameraFollow != null)
-        {
-            cameraFollow.SetTarget(transform);
-        }
     }
     
     void Update()
     {
-        HandleInput();
+        if (!isMoving && canMove)
+        {
+            HandleInput();
+        }
+        
         CheckForInteractables();
         HandleInteraction();
     }
     
-    void FixedUpdate()
-    {
-        Move();
-    }
+   
     
     private void HandleInput()
     {
-        if (!canMove)
-        {
-            moveInput = Vector2.zero;
-            return;
-        }
+        // 입력 처리
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
         
-        moveInput.x = Input.GetAxisRaw("Horizontal");
-        moveInput.y = Input.GetAxisRaw("Vertical");
-        
-        // 대각선 이동 정규화
-        if (moveInput.magnitude > 1f)
+        moveInput.x = horizontal;
+        moveInput.y = vertical;
+
+        // 대각선 이동 방지
+        if (moveInput.x != 0) moveInput.y = 0;
+
+        if (moveInput != Vector2.zero)
         {
-            moveInput.Normalize();
+            // 1. 방향값은 입력 즉시 업데이트 (애니메이션용)
+            if (animator != null)
+            {
+                animator.SetFloat("DirX", moveInput.x); 
+                animator.SetFloat("DirY", moveInput.y);
+            }
+
+            // 이동할 목표 지점 계산
+            Vector3 targetPos = transform.position;
+            targetPos.x += moveInput.x * gridSize;
+            targetPos.y += moveInput.y * gridSize;
+
+            // 장애물이 없는지 확인 후 이동 시작
+            if (IsWalkable(targetPos))
+            {
+                StartCoroutine(MoveRoutine(targetPos));
+            }
+            else
+            {
+                Debug.Log($"[PlayerController] 이동 불가능한 위치: {targetPos}");
+            }
         }
+  
     }
-    
-    private void Move()
+    // 벽이나 장애물이 있는지 체크
+    private bool IsWalkable(Vector3 targetPos)
     {
-        // 현재 속도 결정
-        // LossManager의 속도 상실과 speedMul 모두 고려
-        float speedMultiplier = speedMul;
-        if (LossManager.Instance != null && LossManager.Instance.isSpeedLost)
+        // obstacleLayer가 설정되지 않았으면 항상 true (장애물 체크 안 함)
+        if (obstacleLayer.value == 0)
         {
-            speedMultiplier *= 0.3f; // 속도 상실 시 추가 감소
+            return true;
         }
-        float currentMaxSpeed = moveSpeed * speedMultiplier;
-        // 결정된 속도로 targetVelocity 계산
-        Vector2 targetVelocity = moveInput * currentMaxSpeed;
-        
-        // 부드러운 가속/감속
-        if (moveInput.magnitude > 0.1f)
+
+        // 원형 레이캐스트 등으로 앞길이 막혔는지 확인
+        Collider2D obstacle = Physics2D.OverlapCircle(targetPos, 0.2f, obstacleLayer);
+        if (obstacle != null)
         {
-            currentVelocity = Vector2.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
+            return false;
         }
-        else
-        {
-            currentVelocity = Vector2.MoveTowards(currentVelocity, Vector2.zero, deceleration * Time.fixedDeltaTime);
-        }
-        
-        rb.velocity = currentVelocity;
-        
-        // 애니메이션 업데이트
-        UpdateAnimation();
+        return true;
     }
-    
-    private void UpdateAnimation()
+
+   
+    private IEnumerator MoveRoutine(Vector3 targetPos)
     {
+        isMoving = true;
+        
+        // 애니메이션 시작
         if (animator != null)
         {
-            animator.SetFloat("Speed", currentVelocity.magnitude);
-            animator.SetFloat("Horizontal", moveInput.x);
-            animator.SetFloat("Vertical", moveInput.y);
+            animator.SetBool("Walking", true);
         }
-        
-        // 스프라이트 방향 전환
-        if (spriteRenderer != null && moveInput.x != 0)
+
+        int steps = 4; 
+        Vector3 startPos = transform.position;
+
+        for (int i = 1; i <= steps; i++)
         {
-            spriteRenderer.flipX = moveInput.x < 0;
+            transform.position = Vector3.Lerp(startPos, targetPos, (float)i / steps);
+            yield return new WaitForSeconds(0.1f / (moveSpeed * speedMul));
+        }
+
+        transform.position = targetPos;
+        isMoving = false;
+        
+        // 애니메이션 종료
+        if (animator != null)
+        {
+            animator.SetBool("Walking", false);
         }
     }
+    
+    
     
     private void CheckForInteractables()
     {
@@ -260,34 +261,39 @@ public class PlayerController : MonoBehaviour
     public void SetCanMove(bool value)
     {
         canMove = value;
-        if (!value)
+        if (!value) isMoving = false;
+    }
+    // 속도 조절 함수 유지
+    public void SetSpeedMultiplier(float multiple) => speedMul = Mathf.Clamp(multiple, 0.05f, 1f);
+    public void ResetSpeedMultiplier() => speedMul = 1f;
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // IntroScene에서는 Player 비활성화
+        if (scene.name == "IntroScene")
         {
-            moveInput = Vector2.zero;
-            currentVelocity = Vector2.zero;
-            if (rb != null)
-            {
-                rb.velocity = Vector2.zero;
-            }
+            gameObject.SetActive(false);
+            return;
+        }
+        
+        // 다른 씬에서는 Player 활성화
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+        
+        // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
+        CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
+        if (cameraFollow != null)
+        {
+            cameraFollow.SetTarget(transform);
         }
     }
-    
-    public bool GetCanMove()
-    {
-        return canMove;
-    }
-    
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, interactionRange);
-    }
 
-    public void SetSpeedMultiplier(float multiple){
-        speedMul = Mathf.Clamp(multiple, 0.05f, 1f); //정지하거나 빨라지지 않게 
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
-
-    public void ResetSpeedMultiplier(){
-        speedMul = 1f; 
-    }
+    
+   
 }
-

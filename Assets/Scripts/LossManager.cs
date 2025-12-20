@@ -42,12 +42,21 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
             Instance = this;
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
+            
+            // 즉시 ChoiceCanvas 찾고 비활성화
+            RefreshUIReferences();
         }
         else
         {
             Destroy(gameObject);
             return;
         }
+    }
+
+    private void Start()
+    {
+        // 초기 상태: ChoiceCanvas 비활성화 (확실하게)
+        EnsureChoiceCanvasIsInactive();
     }
 
     private void OnDestroy()
@@ -63,6 +72,9 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         // 씬 전환 시 필요한 UI 요소들 재찾기
         RefreshUIReferences();
         
+        // 씬 전환 시 ChoiceCanvas 비활성화 (선택 화면이 아닐 때)
+        EnsureChoiceCanvasIsInactive();
+        
         // 씬 전환 시 Post Processing Volume 재찾기 (매 씬마다 재찾기)
 #if UNITY_POST_PROCESSING_STACK_V2
         globalVolume = FindObjectOfType<PostProcessVolume>();
@@ -77,6 +89,37 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
         // 씬 전환 시 이미 적용된 상실 효과들 재적용
         ReapplyLossEffects();
+    }
+
+    /// <summary>
+    /// ChoiceCanvas가 비활성화 상태인지 확인하고 필요시 비활성화
+    /// </summary>
+    private void EnsureChoiceCanvasIsInactive()
+    {
+        // ChoicePanel이 없으면 찾기
+        if (choicePanel == null)
+        {
+            RefreshUIReferences();
+        }
+
+        if (choicePanel != null)
+        {
+            if (choicePanel.activeSelf)
+            {
+                Debug.Log($"[LossManager] ChoiceCanvas를 비활성화합니다: {choicePanel.name}");
+                choicePanel.SetActive(false);
+            }
+        }
+        else
+        {
+            // ChoiceCanvas 자체를 찾아서 비활성화 시도
+            GameObject choiceCanvas = GameObject.Find("ChoiceCanvas");
+            if (choiceCanvas != null && choiceCanvas.activeSelf)
+            {
+                Debug.Log("[LossManager] ChoiceCanvas를 직접 찾아 비활성화합니다.");
+                choiceCanvas.SetActive(false);
+            }
+        }
     }
 
     private void ReapplyLossEffects()
@@ -105,17 +148,35 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         // ChoicePanel 재찾기 (필요한 경우)
         if (choicePanel == null)
         {
+            // ChoiceCanvas 찾기
             GameObject canvas = GameObject.Find("ChoiceCanvas");
             if (canvas != null)
             {
-                choicePanel = canvas;
-                // ChoiceCanvas의 자식으로 ChoicePanel 찾기 시도
+                Debug.Log("[LossManager] ChoiceCanvas 찾음");
+                
+                // ChoiceCanvas 자체가 패널일 수도 있고, 자식으로 ChoicePanel이 있을 수도 있음
+                // 먼저 자식으로 ChoicePanel 찾기 시도
                 Transform panel = canvas.transform.Find("ChoicePanel");
                 if (panel != null)
                 {
                     choicePanel = panel.gameObject;
+                    Debug.Log($"[LossManager] ChoicePanel 찾음 (자식): {choicePanel.name}");
+                }
+                else
+                {
+                    // 자식이 없으면 ChoiceCanvas 자체를 사용
+                    choicePanel = canvas;
+                    Debug.Log($"[LossManager] ChoiceCanvas를 패널로 사용: {choicePanel.name}");
                 }
             }
+            else
+            {
+                Debug.LogWarning("[LossManager] ChoiceCanvas를 찾을 수 없습니다. PersistentScene에 ChoiceCanvas가 있는지 확인하세요.");
+            }
+        }
+        else
+        {
+            Debug.Log($"[LossManager] ChoicePanel 이미 할당됨: {choicePanel.name}");
         }
 
         // SelectionButtons와 ButtonTexts는 Inspector에서 설정된 것을 사용하므로
@@ -168,9 +229,31 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     public void ShowLossSelection()
     {
+        Debug.Log("[LossManager] ShowLossSelection() 호출됨");
+        
+        // ChoicePanel이 없으면 다시 찾기
+        if (choicePanel == null)
+        {
+            Debug.Log("[LossManager] ChoicePanel을 찾는 중...");
+            RefreshUIReferences();
+        }
+
+        // ChoicePanel을 찾지 못했으면 경고
+        if (choicePanel == null)
+        {
+            Debug.LogError("[LossManager] ChoicePanel을 찾을 수 없습니다. PersistentScene에 ChoiceCanvas가 있는지 확인하세요.");
+            // ChoicePanel이 없어도 다음 스테이지로 진행
+            if (StageManager.Instance != null)
+            {
+                StageManager.Instance.LoadNextStage();
+            }
+            return;
+        }
+
         List<string> options = new List<string>();
 
         int stageNumber = StageManager.Instance.GetCurrentStageNumber();
+        Debug.Log($"[LossManager] 현재 스테이지 번호: {stageNumber}");
 
         if (stageNumber >= 2) AddOptionIfAvailable(options, isGuidanceLost, "Lose Guidance");
         if (stageNumber >= 3)
@@ -183,6 +266,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         if (stageNumber >= 6) AddOptionIfAvailable(options, isSpeedLost, "Reduce Speed");
 
         if (options.Count == 0 && stageNumber < 2) {
+            Debug.Log("[LossManager] 선택할 옵션이 없어 바로 다음 스테이지로 이동합니다.");
             StageManager.Instance.LoadNextStage();
             return;
         }
@@ -198,28 +282,60 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     public void ShowStageSelection(string[] options)
     {
+        Debug.Log($"[LossManager] ShowStageSelection() 호출됨. 옵션 수: {options.Length}");
+        
+        // ChoicePanel이 없으면 다시 찾기 시도
+        if (choicePanel == null)
+        {
+            Debug.LogWarning("[LossManager] ChoicePanel이 null입니다. 다시 찾는 중...");
+            RefreshUIReferences();
+        }
+
         if (choicePanel != null)
         {
+            Debug.Log($"[LossManager] ChoicePanel 활성화: {choicePanel.name}");
             choicePanel.SetActive(true);
         
-            for (int i = 0; i < selectionButtons.Length; i++)
+            // 선택 버튼 초기화
+            if (selectionButtons != null && buttonTexts != null)
             {
-                selectionButtons[i].SetActive(false);
-            }
-
-            for (int i = 0; i < options.Length; i++)
-            {
-                if (i < selectionButtons.Length)
+                for (int i = 0; i < selectionButtons.Length; i++)
                 {
-                    selectionButtons[i].SetActive(true);
-                    buttonTexts[i].text = options[i];
+                    selectionButtons[i].SetActive(false);
+                }
+
+                for (int i = 0; i < options.Length; i++)
+                {
+                    if (i < selectionButtons.Length && i < buttonTexts.Length)
+                    {
+                        selectionButtons[i].SetActive(true);
+                        buttonTexts[i].text = options[i];
+                        Debug.Log($"[LossManager] 버튼 {i} 설정: {options[i]}");
+                    }
                 }
             }
+            else
+            {
+                Debug.LogError("[LossManager] selectionButtons 또는 buttonTexts가 할당되지 않았습니다. Inspector에서 확인하세요.");
+            }
 
-            // DialogueCanvas 찾기 (PersistentScene에 있으면 항상 찾을 수 있음)
+            // DialogueCanvas 숨기기 (PersistentScene에 있으면 항상 찾을 수 있음)
             GameObject dialogueCanvas = GameObject.Find("DialogueCanvas");
-            if (dialogueCanvas != null) dialogueCanvas.SetActive(false);
-            if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(false);
+            if (dialogueCanvas != null)
+            {
+                dialogueCanvas.SetActive(false);
+                Debug.Log("[LossManager] DialogueCanvas 숨김");
+            }
+            
+            // 플레이어 이동 비활성화
+            if (PlayerController.Instance != null)
+            {
+                PlayerController.Instance.SetCanMove(false);
+            }
+        }
+        else
+        {
+            Debug.LogError("[LossManager] ChoicePanel을 찾을 수 없습니다. PersistentScene에 ChoiceCanvas가 있는지 확인하세요.");
         }
     }
 
