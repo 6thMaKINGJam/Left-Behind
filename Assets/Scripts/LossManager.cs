@@ -20,6 +20,11 @@ public class LossManager : MonoBehaviour
     [Header("UI Settings")]
     public GameObject choicePanel;
 
+    [Header("UI 가변 설정")]
+public TMPro.TextMeshProUGUI titleText;
+public GameObject[] selectionButtons;
+public TMPro.TextMeshProUGUI[] buttonTexts;
+
     [Header("Loss States")]
     public bool isGuidanceLost = false;
     public bool isColorLost = false;
@@ -81,7 +86,7 @@ public class LossManager : MonoBehaviour
     public void ShowLossSelection()
     {
         if (choicePanel != null)
-    {
+        {
         choicePanel.SetActive(true);
 
         GameObject dialogueUI = GameObject.Find("DialogueCanvas");
@@ -90,6 +95,53 @@ public class LossManager : MonoBehaviour
         // 플레이어 멈추기 (이미 있다면 생략 가능)
         PlayerController player = FindObjectOfType<PlayerController>();
         if (player != null) player.SetCanMove(false);
+        }
     }
+
+    public void ShowStageSelection(string title, string[] options)
+    {
+    choicePanel.SetActive(true);
+    titleText.text = title;
+
+        // 1. 일단 모든 버튼을 비활성화
+        for (int i = 0; i < selectionButtons.Length; i++)
+        {
+            selectionButtons[i].SetActive(false);
+        }
+
+        // 2. 전달받은 옵션 개수만큼만 버튼을 활성화하고 텍스트 변경
+        for (int i = 0; i < options.Length; i++)
+        {
+            if (i < selectionButtons.Length)
+            {
+                selectionButtons[i].SetActive(true);
+                buttonTexts[i].text = options[i];
+            }
+        }
+
+        // 플레이어 멈춤
+        PlayerController player = FindObjectOfType<PlayerController>();
+        if (player != null) player.SetCanMove(false);
+    }
+
+    public void OnSelectionOption(int index)
+    {
+        string selectedOption = buttonTexts[index].text;
+
+        if (selectedOption == "Lose Guidance") LoseGuidance();
+        else if (selectedOption == "Lose Sound") LoseSound();
+        else if (selectedOption == "Lose Dialogue") LoseDialogue();
+        else if (selectedOption == "Lose Vision") LoseVision();
+        else if (selectedOption == "Reduce Speed") LoseSpeed();
+        else if (selectedOption == "Stay here") { /* 아무것도 안 함 */ }
+
+        choicePanel.SetActive(false);
+        PlayerController player = FindObjectOfType<PlayerController>();
+        if (player != null) player.SetCanMove(true);
+    }
+    public void LoseSpeed()
+    {
+        isSpeedLost = true;
+        Debug.Log("이동 능력 상실: 플레이어의 속도가 감소했습니다.");
     }
 }
