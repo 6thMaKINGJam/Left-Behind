@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 #if UNITY_POST_PROCESSING_STACK_V2
 using UnityEngine.Rendering.PostProcessing;
 #endif
@@ -36,8 +37,89 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     private void Awake()
     {
-        if (Instance==null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // 씬 전환 시 필요한 UI 요소들 재찾기
+        RefreshUIReferences();
+        
+        // 씬 전환 시 Post Processing Volume 재찾기 (매 씬마다 재찾기)
+#if UNITY_POST_PROCESSING_STACK_V2
+        globalVolume = FindObjectOfType<PostProcessVolume>();
+        if (globalVolume == null)
+        {
+            Debug.LogWarning("[LossManager] Post Processing Volume을 찾을 수 없습니다. 씬에 Post Process Volume이 있는지 확인하세요.");
+        }
+#else
+        // Post Processing Stack이 없을 경우 대비
+        // globalVolume은 GameObject 타입이므로 필요시 여기서 처리
+#endif
+
+        // 씬 전환 시 이미 적용된 상실 효과들 재적용
+        ReapplyLossEffects();
+    }
+
+    private void ReapplyLossEffects()
+    {
+        // 이미 상실된 효과들을 새 씬에서도 재적용
+        if (isGuidanceLost)
+        {
+            ApplyGuidanceLoss();
+        }
+        
+        if (isColorLost)
+        {
+            ApplyColorLoss();
+        }
+        
+        if (isSoundLost)
+        {
+            ApplySoundLoss();
+        }
+        
+        // 시야 상실과 이동 속도 상실은 다른 매니저들이 처리하므로 여기서는 재적용할 필요 없음
+    }
+
+    private void RefreshUIReferences()
+    {
+        // ChoicePanel 재찾기 (필요한 경우)
+        if (choicePanel == null)
+        {
+            GameObject canvas = GameObject.Find("ChoiceCanvas");
+            if (canvas != null)
+            {
+                choicePanel = canvas;
+                // ChoiceCanvas의 자식으로 ChoicePanel 찾기 시도
+                Transform panel = canvas.transform.Find("ChoicePanel");
+                if (panel != null)
+                {
+                    choicePanel = panel.gameObject;
+                }
+            }
+        }
+
+        // SelectionButtons와 ButtonTexts는 Inspector에서 설정된 것을 사용하므로
+        // 씬마다 재찾을 필요는 없지만, 만약 필요하다면 여기에 추가할 수 있습니다.
     }
 
     public void LoseGuidance() { isGuidanceLost = true; ApplyGuidanceLoss(); }
@@ -134,8 +216,9 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
                 }
             }
 
-            GameObject dialogueUI = GameObject.Find("DialogueCanvas");
-            if (dialogueUI != null) dialogueUI.SetActive(false);
+            // DialogueCanvas 찾기 (PersistentScene에 있으면 항상 찾을 수 있음)
+            GameObject dialogueCanvas = GameObject.Find("DialogueCanvas");
+            if (dialogueCanvas != null) dialogueCanvas.SetActive(false);
             if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(false);
         }
     }
