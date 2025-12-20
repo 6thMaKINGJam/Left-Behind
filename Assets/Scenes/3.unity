@@ -686,7 +686,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - name: AttackSound
-    clip: {fileID: 8300000, guid: edb6c24c84b786447ae9eb17e6a2f0c9, type: 3}
+    clip: {fileID: 8300000, guid: 236994c0f1cbc8f41b39fce073a9b490, type: 3}
     volume: 1
     loop: 0
   - name: GuardSound
@@ -834,8 +834,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9683895bb76b34f8199ac1971472240e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  chaseSpeed: 8
   atk: 10
   attackDelay: 1
+  isChasing: 0
+  isAlarmOn: 0
   AttackSound: AttackSound
   GuardSound: GuardSound
 --- !u!212 &927980060

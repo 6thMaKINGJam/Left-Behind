@@ -8,8 +8,11 @@ public class Hazard_leaf : MonoBehaviour
 
     private bool isSoundZone; 
     public string Sound;  //Sound zone 소리 
-    public void PigAlarm(); //소리 나면 돼지 부를거긔
 
+    //소리 나면 돼지 부를거긔 
+    public void PigAlarm(){
+        PigController.OnGlobalAlarm?.Invoke(); 
+    }
 
     private void Reset()
     {
@@ -38,7 +41,5 @@ public class Hazard_leaf : MonoBehaviour
         //소리 멈춤 
     }
 
-    PigAlarm(){
-        
-    }
+    
 }

@@ -34,7 +34,7 @@ public class PlayerStat : MonoBehaviour
     }
 
     public void Update(){
-        
+
         if(isOver){
             return; 
         }
@@ -61,19 +61,15 @@ public class PlayerStat : MonoBehaviour
         if(currentHP<=0)
             Debug.Log("체력 0 미만, 게임 오버 "); 
 
-        //타격 오디오 넣기 
-        //딴데서 넣음 
 
-
-    
         StartCoroutine(HitCoroutine()); 
         
 
    }
 
    void HandleHP(){
-    hp = (float)currentHP/(float)maxHP;
-    hpSlider.value = Mathf.Lerp(hpSlider.value, hp, Time.deltaTime*5f); 
+    hpSlider.value= (float)currentHP/(float)maxHP;
+    //hpSlider.value = Mathf.Lerp(hpSlider.value, hp, Time.deltaTime*5f); 
    }
 
    private void GameOver(){
