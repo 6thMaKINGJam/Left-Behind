@@ -22,7 +22,7 @@ public class LossManager : MonoBehaviour
 
     [Header("UI 가변 설정")]
 public TMPro.TextMeshProUGUI titleText;
-public GameObject[] selectionButtons;
+public GameObject selectionButtons;
 public TMPro.TextMeshProUGUI[] buttonTexts;
 
     [Header("Loss States")]
