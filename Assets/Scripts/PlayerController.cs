@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
-    private float multiple = 1f; //속도에 곱할 값 (속도 감소 함수에서 씀)
+    private float speedMul = 1f; //속도에 곱할 값 (속도 감소 함수에서 씀)
     
     [Header("상호작용 설정")]
     [SerializeField] private float interactionRange = 1f;
@@ -106,7 +106,9 @@ public class PlayerController : MonoBehaviour
     private void Move()
     {
         // 현재 속도 결정
-        float currentMaxSpeed = (LossManager.Instance != null && LossManager.Instance.isSpeedLost) ? moveSpeed * 0.3f : moveSpeed;
+        //float currentMaxSpeed = (LossManager.Instance != null && LossManager.Instance.isSpeedLost) ? moveSpeed * speedMul : moveSpeed;
+        float currentMaxSpeed = moveSpeed * speedMul;
+
         // 결정된 속도로 targetVelocity 계산
         Vector2 targetVelocity = moveInput * currentMaxSpeed;
         
@@ -265,11 +267,11 @@ public class PlayerController : MonoBehaviour
     }
 
     public void SetSpeedMultiplier(float multiple){
-        multiple = Mathf.Clamp(multiple, 0.05f, 1f); //(최솟값, 가변값, 최대값)
+        speedMul = Mathf.Clamp(multiple, 0.05f, 1f); //정지하거나 빨라지지 않게 
     }
 
-    public void ResetMultiplier(){
-        multiple = 1f; 
+    public void ResetSpeedMultiplier(){
+        speedMul = 1f; 
     }
 }
 

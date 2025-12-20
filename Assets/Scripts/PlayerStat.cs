@@ -14,12 +14,14 @@ public class PlayerStat : MonoBehaviour
     public int atk; //공격력
     public int def; //방어력..
     public string dmgSound; 
+    private bool isOver = false ; 
 
 
     
     // Start is called before the first frame update
     void Awake()
     {
+    
         if(instance == null)
             instance = this; 
 
@@ -32,8 +34,19 @@ public class PlayerStat : MonoBehaviour
     }
 
     public void Update(){
+        
+        if(isOver){
+            return; 
+        }
+
         HandleHP(); 
-        if(currentHP<=0) GameOver(); 
+        
+        if(currentHP<=0) {
+            GameOver();
+            isOver = true; 
+        }
+        
+           
 
 
     }
@@ -64,6 +77,7 @@ public class PlayerStat : MonoBehaviour
    }
 
    private void GameOver(){
+
     Debug.Log("game over"); 
   }
 
