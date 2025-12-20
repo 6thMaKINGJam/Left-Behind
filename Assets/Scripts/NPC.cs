@@ -8,6 +8,7 @@ public class NPC : Interactable
     
     [Header("NPC 초상화 (선택사항)")]
     [SerializeField] private Sprite npcPortrait;
+    [SerializeField] private bool showPortrait = true; // 초상화 표시 여부
     
     private int currentDialogueIndex = 0;
     private bool isInDialogue = false;
@@ -41,7 +42,7 @@ public class NPC : Interactable
         // DialogueManager를 통해 대화 시작
         if (DialogueManager.Instance != null)
         {
-            DialogueManager.Instance.StartDialogue(dialogueLines, npcName, npcPortrait, currentPlayer, this);
+            DialogueManager.Instance.StartDialogue(dialogueLines, npcName, npcPortrait, showPortrait, currentPlayer, this);
         }
         else
         {
@@ -81,5 +82,13 @@ public class NPC : Interactable
     
     // Update()에서 대화 진행을 처리하지 않음
     // DialogueManager와 PlayerController에서 처리하도록 함
+    
+    /// <summary>
+    /// 초상화 표시 여부 가져오기
+    /// </summary>
+    public bool GetShowPortrait()
+    {
+        return showPortrait;
+    }
 }
 
