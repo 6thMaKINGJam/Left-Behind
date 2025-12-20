@@ -102,7 +102,10 @@ public class PlayerController : MonoBehaviour
     
     private void Move()
     {
-        Vector2 targetVelocity = moveInput * moveSpeed;
+        // 현재 속도 결정
+        float currentMaxSpeed = (LossManager.Instance != null && LossManager.Instance.isSpeedLost) ? moveSpeed * 0.3f : moveSpeed;
+        // 결정된 속도로 targetVelocity 계산
+        Vector2 targetVelocity = moveInput * currentMaxSpeed;
         
         // 부드러운 가속/감속
         if (moveInput.magnitude > 0.1f)
@@ -184,6 +187,13 @@ public class PlayerController : MonoBehaviour
     
     private void HandleInteraction()
     {
+        // 대화 상실
+        if (LossManager.Instance != null && LossManager.Instance.isDialogueLost)
+        {
+            Debug.Log("대화 능력을 상실하여 상호작용할 수 없습니다.");
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space))
         {
             // 대화 중이면 대화 진행
