@@ -29,4 +29,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Scene5.unity
     guid: 27803a418daa5764fbc3ea1be59541a5
+  - enabled: 1
+    path: Assets/Scenes/Scene6.unity
+    guid: 12821d6bcdb898a42a8bb7c5a9920980
+  - enabled: 1
+    path: Assets/Scenes/EndingScene.unity
+    guid: 472789f673f08ed44ac9ba42c014fdb6
   m_configObjects: {}
