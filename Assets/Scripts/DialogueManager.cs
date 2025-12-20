@@ -21,6 +21,7 @@ public class DialogueManager : MonoBehaviour
     private string[] currentDialogueLines; // 현재 대화 라인들
     private string currentSpeakerName; // 현재 화자 이름
     private Sprite currentPortrait; // 현재 초상화
+    private bool currentShowPortrait = true; // 현재 초상화 표시 여부
     private int currentDialogueIndex = 0; // 현재 대화 인덱스
     
     void Awake()
@@ -54,7 +55,7 @@ public class DialogueManager : MonoBehaviour
         }
     }
     
-    public void StartDialogue(string[] dialogueLines, string speakerName, Sprite portrait = null, PlayerController player = null, NPC npc = null)
+    public void StartDialogue(string[] dialogueLines, string speakerName, Sprite portrait = null, bool showPortrait = true, PlayerController player = null, NPC npc = null)
     {
         // 쿨다운 시간 확인
         if (Time.time < lastDialogueEndTime + dialogueCooldown)
@@ -82,6 +83,7 @@ public class DialogueManager : MonoBehaviour
         currentDialogueLines = dialogueLines;
         currentSpeakerName = speakerName;
         currentPortrait = portrait;
+        currentShowPortrait = showPortrait;
         currentDialogueIndex = 0;
         
         // 플레이어 이동 비활성화
@@ -91,10 +93,10 @@ public class DialogueManager : MonoBehaviour
         }
         
         // 첫 번째 대화 표시
-        ShowDialogueLine(0, dialogueLines, speakerName, portrait);
+        ShowDialogueLine(0, dialogueLines, speakerName, portrait, showPortrait);
     }
     
-    public void ContinueDialogue(int currentIndex, string[] dialogueLines, string speakerName, Sprite portrait = null)
+    public void ContinueDialogue(int currentIndex, string[] dialogueLines, string speakerName, Sprite portrait = null, bool showPortrait = true)
     {
         // 타이핑 중이면 즉시 완료
         bool isTyping = false;
@@ -119,7 +121,7 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
-            ShowDialogueLine(nextIndex, dialogueLines, speakerName, portrait);
+            ShowDialogueLine(nextIndex, dialogueLines, speakerName, portrait, showPortrait);
         }
     }
     
@@ -151,21 +153,21 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
-            ShowDialogueLine(currentDialogueIndex, currentDialogueLines, currentSpeakerName, currentPortrait);
+            ShowDialogueLine(currentDialogueIndex, currentDialogueLines, currentSpeakerName, currentPortrait, currentShowPortrait);
         }
     }
     
-    private void ShowDialogueLine(int index, string[] dialogueLines, string speakerName, Sprite portrait)
+    private void ShowDialogueLine(int index, string[] dialogueLines, string speakerName, Sprite portrait, bool showPortrait = true)
     {
         if (index >= dialogueLines.Length) return;
         
         if (dialogueUI != null)
         {
-            dialogueUI.ShowDialogue(speakerName, dialogueLines[index], portrait);
+            dialogueUI.ShowDialogue(speakerName, dialogueLines[index], portrait, showPortrait);
         }
         else if (dialogueUI_Simple != null)
         {
-            dialogueUI_Simple.ShowDialogue(speakerName, dialogueLines[index], portrait);
+            dialogueUI_Simple.ShowDialogue(speakerName, dialogueLines[index], portrait, showPortrait);
         }
     }
     
@@ -205,6 +207,7 @@ public class DialogueManager : MonoBehaviour
         currentDialogueLines = null;
         currentSpeakerName = null;
         currentPortrait = null;
+        currentShowPortrait = true;
         currentDialogueIndex = 0;
         currentPlayer = null;
     }
