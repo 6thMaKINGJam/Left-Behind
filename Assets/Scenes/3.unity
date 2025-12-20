@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 99195486}
   - component: {fileID: 99195485}
   - component: {fileID: 99195484}
+  - component: {fileID: 99195490}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -197,7 +198,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.3, y: 11.54}
+    oldSize: {x: 15.82, y: 15.2}
     newSize: {x: 5.3, y: 11.54}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -247,7 +248,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 1a679f9f15bef41179056a28fd363e79, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f215795460b084bb1a5b03a1fa241478, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -297,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b73f88ca4da3646368d8faa879f7fe04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 20
   acceleration: 4
   deceleration: 4
   interactionRange: 2
@@ -313,12 +314,33 @@ Transform:
   m_GameObject: {fileID: 99195483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.12489763, y: 0.02833982, z: -0.0019514064}
+  m_LocalPosition: {x: -2.1, y: 0.95, z: -0.0019514064}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &99195490
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99195483}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 776744c43046f4c08b88b2233229a451, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &151210808
 GameObject:
   m_ObjectHideFlags: 0
