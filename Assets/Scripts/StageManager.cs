@@ -75,6 +75,9 @@ public class StageManager : MonoBehaviour
         }
         SceneManager.SetActiveScene(introScene);
         currentStageIndex = -1; // IntroScene 상태
+        
+        // IntroScene의 카메라 bounds 설정 적용
+        ApplySceneCameraBounds(introScene);
     }
 
     /// <summary>
@@ -250,6 +253,64 @@ public class StageManager : MonoBehaviour
         Debug.Log($"[StageManager] 씬 찾음: {nextScene.name}, 활성화 중...");
         SceneManager.SetActiveScene(nextScene);
         Debug.Log($"[StageManager] {nextSceneName} 씬으로 전환 완료. (현재 인덱스: {currentStageIndex})");
+        
+        // 씬의 카메라 bounds 설정 적용
+        ApplySceneCameraBounds(nextScene);
+    }
+    
+    /// <summary>
+    /// 씬에 있는 SceneCameraBounds 컴포넌트를 찾아서 MainCamera의 CameraFollow에 적용합니다.
+    /// </summary>
+    private void ApplySceneCameraBounds(Scene scene)
+    {
+        // 씬에서 SceneCameraBounds 컴포넌트 찾기
+        SceneCameraBounds sceneBounds = null;
+        GameObject[] rootObjects = scene.GetRootGameObjects();
+        
+        foreach (GameObject rootObj in rootObjects)
+        {
+            sceneBounds = rootObj.GetComponentInChildren<SceneCameraBounds>();
+            if (sceneBounds != null)
+            {
+                break;
+            }
+        }
+        
+        // MainCamera의 CameraFollow 컴포넌트 찾기
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null)
+        {
+            // MainCamera 태그가 없으면 직접 찾기
+            mainCamera = FindObjectOfType<Camera>();
+        }
+        
+        if (mainCamera == null)
+        {
+            Debug.LogWarning("[StageManager] MainCamera를 찾을 수 없습니다.");
+            return;
+        }
+        
+        CameraFollow cameraFollow = mainCamera.GetComponent<CameraFollow>();
+        if (cameraFollow == null)
+        {
+            Debug.LogWarning("[StageManager] MainCamera에 CameraFollow 컴포넌트가 없습니다.");
+            return;
+        }
+        
+        // SceneCameraBounds가 있으면 적용, 없으면 bounds 비활성화
+        if (sceneBounds != null)
+        {
+            var bounds = sceneBounds.GetBounds();
+            cameraFollow.SetBounds(bounds.useBounds, bounds.minX, bounds.maxX, bounds.minY, bounds.maxY);
+            Debug.Log($"[StageManager] 씬 '{scene.name}'의 카메라 bounds 적용: useBounds={bounds.useBounds}, " +
+                     $"X({bounds.minX}~{bounds.maxX}), Y({bounds.minY}~{bounds.maxY})");
+        }
+        else
+        {
+            // SceneCameraBounds가 없으면 bounds 비활성화
+            cameraFollow.SetBounds(false, 0f, 0f, 0f, 0f);
+            Debug.Log($"[StageManager] 씬 '{scene.name}'에 SceneCameraBounds가 없어 카메라 bounds를 비활성화했습니다.");
+        }
     }
 
     /// <summary>
