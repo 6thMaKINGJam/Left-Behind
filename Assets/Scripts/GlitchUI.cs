@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using TMPro;
 
 /// <summary>
 /// 화면 전체에 노이즈 이미지를 표시하는 글리치 UI 효과
@@ -12,6 +13,7 @@ public class GlitchUI : MonoBehaviour
     [Header("UI 설정")]
     [SerializeField] private Image glitchImage; // 노이즈 이미지 컴포넌트
     [SerializeField] private Sprite noiseSprite; // 노이즈 스프라이트 (선택사항)
+    [SerializeField] private TextMeshProUGUI glitchMessage; // 글리치 메시지 텍스트
     
     [Header("효과 설정")]
     [SerializeField] private float defaultDuration = 0.5f; // 기본 지속 시간
@@ -89,6 +91,12 @@ public class GlitchUI : MonoBehaviour
                 glitchImage.sprite = noiseSprite;
             }
         }
+        
+        // 글리치 메시지 초기 상태: 숨김
+        if (glitchMessage != null)
+        {
+            glitchMessage.enabled = false;
+        }
     }
     
     /// <summary>
@@ -126,6 +134,12 @@ public class GlitchUI : MonoBehaviour
             glitchImage.enabled = true;
         }
         
+        // 글리치 메시지 표시
+        if (glitchMessage != null)
+        {
+            glitchMessage.enabled = true;
+        }
+        
         // 지정된 시간 대기
         yield return new WaitForSeconds(duration);
         
@@ -133,6 +147,12 @@ public class GlitchUI : MonoBehaviour
         if (glitchImage != null)
         {
             glitchImage.enabled = false;
+        }
+        
+        // 글리치 메시지 숨김
+        if (glitchMessage != null)
+        {
+            glitchMessage.enabled = false;
         }
         
         isShowing = false;
@@ -148,6 +168,11 @@ public class GlitchUI : MonoBehaviour
         if (glitchImage != null)
         {
             glitchImage.enabled = false;
+        }
+        
+        if (glitchMessage != null)
+        {
+            glitchMessage.enabled = false;
         }
         
         isShowing = false;
@@ -183,6 +208,17 @@ public class GlitchUI : MonoBehaviour
     public bool IsShowing()
     {
         return isShowing;
+    }
+    
+    /// <summary>
+    /// 글리치 메시지 텍스트 설정
+    /// </summary>
+    public void SetGlitchMessage(string message)
+    {
+        if (glitchMessage != null)
+        {
+            glitchMessage.text = message;
+        }
     }
 }
 

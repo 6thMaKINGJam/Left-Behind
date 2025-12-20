@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     
     private Interactable currentInteractable;
     private bool canMove = true;
+    private bool canInteract = true;
     
     void Awake()
     {
@@ -163,6 +164,13 @@ public class PlayerController : MonoBehaviour
     
     private void CheckForInteractables()
     {
+        // 상호작용이 비활성화되어 있으면 검사하지 않음
+        if (!canInteract)
+        {
+            currentInteractable = null;
+            return;
+        }
+        
         // 대화 중이면 상호작용 오브젝트 검사하지 않음
         if (DialogueManager.Instance != null && DialogueManager.Instance.IsInDialogue())
         {
@@ -217,6 +225,12 @@ public class PlayerController : MonoBehaviour
     
     private void HandleInteraction()
     {
+        // 상호작용이 비활성화되어 있으면 처리하지 않음
+        if (!canInteract)
+        {
+            return;
+        }
+        
         // 대화 상실
         if (LossManager.Instance != null && LossManager.Instance.isDialogueLost)
         {
@@ -263,9 +277,32 @@ public class PlayerController : MonoBehaviour
         canMove = value;
         if (!value) isMoving = false;
     }
+    
+    public void SetCanInteract(bool value)
+    {
+        canInteract = value;
+        if (!value) currentInteractable = null; // 상호작용 비활성화 시 현재 상호작용 오브젝트 초기화
+    }
+    
     // 속도 조절 함수 유지
     public void SetSpeedMultiplier(float multiple) => speedMul = Mathf.Clamp(multiple, 0.05f, 1f);
     public void ResetSpeedMultiplier() => speedMul = 1f;
+    
+    /// <summary>
+    /// 현재 이동 방향 반환 (정규화된 Vector2)
+    /// </summary>
+    public Vector2 GetMoveDirection()
+    {
+        return moveInput;
+    }
+    
+    /// <summary>
+    /// 현재 이동 중인지 확인
+    /// </summary>
+    public bool IsMoving()
+    {
+        return isMoving;
+    }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {

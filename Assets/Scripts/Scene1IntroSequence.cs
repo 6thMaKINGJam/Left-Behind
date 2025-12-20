@@ -94,11 +94,12 @@ public class Scene1IntroSequence : MonoBehaviour
     {
         isSequenceActive = true;
         
-        // 플레이어 이동 비활성화
+        // 플레이어 이동 및 상호작용 비활성화
         if (PlayerController.Instance != null)
         {
             PlayerController.Instance.SetCanMove(false);
-            Debug.Log("[Scene1IntroSequence] 플레이어 이동 비활성화");
+            PlayerController.Instance.SetCanInteract(false);
+            Debug.Log("[Scene1IntroSequence] 플레이어 이동 및 상호작용 비활성화");
         }
         
         // 카메라 경계 가져오기
@@ -245,11 +246,12 @@ public class Scene1IntroSequence : MonoBehaviour
     {
         isSequenceActive = false;
         
-        // 플레이어 이동 활성화
+        // 플레이어 이동 및 상호작용 활성화
         if (PlayerController.Instance != null)
         {
             PlayerController.Instance.SetCanMove(true);
-            Debug.Log("[Scene1IntroSequence] 플레이어 이동 활성화");
+            PlayerController.Instance.SetCanInteract(true);
+            Debug.Log("[Scene1IntroSequence] 플레이어 이동 및 상호작용 활성화");
         }
     }
     
