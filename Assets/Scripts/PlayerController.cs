@@ -38,27 +38,17 @@ public class PlayerController : MonoBehaviour
    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>(); 
+
+        rb.gravityScale = 0;
+        rb.freezeRotation = true;
+        rb.isKinematic = true; 
+        
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-
-        if (rb != null)
-        {
-            rb.gravityScale = 0;
-            rb.freezeRotation = true;
-            rb.isKinematic = true;
-        }
-        else
-        {
-            Debug.LogError("[PlayerController] Rigidbody2D를 찾을 수 없습니다!");
-        }
-
-        if (animator == null)
-        {
-            Debug.LogWarning("[PlayerController] Animator를 찾을 수 없습니다. 애니메이션이 작동하지 않을 수 있습니다.");
-        }
-
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
+   
     
     void Update()
     {
@@ -75,24 +65,17 @@ public class PlayerController : MonoBehaviour
     
     private void HandleInput()
     {
-        // 입력 처리
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float vertical = Input.GetAxisRaw("Vertical");
-        
-        moveInput.x = horizontal;
-        moveInput.y = vertical;
+        moveInput.x = Input.GetAxisRaw("Horizontal");
+        moveInput.y = Input.GetAxisRaw("Vertical");
 
         // 대각선 이동 방지
         if (moveInput.x != 0) moveInput.y = 0;
 
         if (moveInput != Vector2.zero)
         {
-            // 1. 방향값은 입력 즉시 업데이트 (애니메이션용)
-            if (animator != null)
-            {
-                animator.SetFloat("DirX", moveInput.x); 
-                animator.SetFloat("DirY", moveInput.y);
-            }
+            // 1. 방향값은 입력 즉시 업데이트
+            animator.SetFloat("DirX", moveInput.x); 
+            animator.SetFloat("DirY", moveInput.y); 
 
             // 이동할 목표 지점 계산
             Vector3 targetPos = transform.position;
@@ -104,25 +87,14 @@ public class PlayerController : MonoBehaviour
             {
                 StartCoroutine(MoveRoutine(targetPos));
             }
-            else
-            {
-                Debug.Log($"[PlayerController] 이동 불가능한 위치: {targetPos}");
-            }
         }
   
     }
     // 벽이나 장애물이 있는지 체크
     private bool IsWalkable(Vector3 targetPos)
     {
-        // obstacleLayer가 설정되지 않았으면 항상 true (장애물 체크 안 함)
-        if (obstacleLayer.value == 0)
-        {
-            return true;
-        }
-
         // 원형 레이캐스트 등으로 앞길이 막혔는지 확인
-        Collider2D obstacle = Physics2D.OverlapCircle(targetPos, 0.2f, obstacleLayer);
-        if (obstacle != null)
+        if (Physics2D.OverlapCircle(targetPos, 0.2f, obstacleLayer) != null)
         {
             return false;
         }
@@ -134,11 +106,7 @@ public class PlayerController : MonoBehaviour
     {
         isMoving = true;
         
-        // 애니메이션 시작
-        if (animator != null)
-        {
-            animator.SetBool("Walking", true);
-        }
+        animator.SetBool("Walking", true); 
 
         int steps = 4; 
         Vector3 startPos = transform.position;
@@ -151,12 +119,7 @@ public class PlayerController : MonoBehaviour
 
         transform.position = targetPos;
         isMoving = false;
-        
-        // 애니메이션 종료
-        if (animator != null)
-        {
-            animator.SetBool("Walking", false);
-        }
+        animator.SetBool("Walking", false); 
     }
     
     
@@ -269,31 +232,11 @@ public class PlayerController : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // IntroScene에서는 Player 비활성화
-        if (scene.name == "IntroScene")
-        {
-            gameObject.SetActive(false);
-            return;
-        }
-        
-        // 다른 씬에서는 Player 활성화
-        if (!gameObject.activeSelf)
-        {
-            gameObject.SetActive(true);
-        }
-        
-        // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
         CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
-        if (cameraFollow != null)
-        {
-            cameraFollow.SetTarget(transform);
-        }
+        if (cameraFollow != null) cameraFollow.SetTarget(transform);
     }
 
-    void OnDestroy()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
+    void OnDestroy() => SceneManager.sceneLoaded -= OnSceneLoaded;
     
    
 }
