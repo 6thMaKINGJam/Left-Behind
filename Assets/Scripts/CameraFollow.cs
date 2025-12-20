@@ -4,7 +4,6 @@ public class CameraFollow : MonoBehaviour
 {
     [Header("추적 설정")]
     [SerializeField] private Transform target;
-    [SerializeField] private float smoothSpeed = 0.125f;
     [SerializeField] private Vector3 offset = new Vector3(0, 0, -10);
     [SerializeField] private bool autoFindPlayer = true; // 자동으로 Player 찾기
     
@@ -47,16 +46,18 @@ public class CameraFollow : MonoBehaviour
             return;
         }
         
+        // 플레이어를 화면 중앙에 두기 위해 offset 적용 (기본값: (0, 0, -10))
         Vector3 desiredPosition = target.position + offset;
         
+        // 경계 제한 적용 (선택사항)
         if (useBounds)
         {
             desiredPosition.x = Mathf.Clamp(desiredPosition.x, minX, maxX);
             desiredPosition.y = Mathf.Clamp(desiredPosition.y, minY, maxY);
         }
         
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
-        transform.position = smoothedPosition;
+        // 딜레이 없이 즉시 이동 (플레이어를 항상 화면 중앙에)
+        transform.position = desiredPosition;
     }
     
     public void SetTarget(Transform newTarget)
