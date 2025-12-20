@@ -85,17 +85,32 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     public void ShowLossSelection()
     {
-        if (choicePanel != null)
+        List<string> options = new List<string>();
+
+        int stageNumber = StageManager.Instance.GetCurrentStageNumber();
+
+        if (stageNumber >= 2) AddOptionIfAvailable(options, isGuidanceLost, "Lose Guidance");
+        if (stageNumber >= 3)
         {
-        choicePanel.SetActive(true);
-
-        GameObject dialogueUI = GameObject.Find("DialogueCanvas");
-        if (dialogueUI != null) dialogueUI.SetActive(false);
-
-        // 플레이어 멈추기 (이미 있다면 생략 가능)
-        PlayerController player = FindObjectOfType<PlayerController>();
-        if (player != null) player.SetCanMove(false);
+            AddOptionIfAvailable(options, isSoundLost, "Lose Sound");
+            AddOptionIfAvailable(options, isColorLost, "Lose Color");
         }
+        if (stageNumber >= 4) AddOptionIfAvailable(options, isDialogueLost, "Lose Dialogue");
+        if (stageNumber >= 5) AddOptionIfAvailable(options, isVisionLost, "Lose Vision");
+        if (stageNumber >= 6) AddOptionIfAvailable(options, isSpeedLost, "Reduce Speed");
+
+        if (options.Count == 0 && stageNumber < 2) {
+            StageManager.Instance.LoadNextStage();
+            return;
+        }
+
+        options.Add("Stay here");
+        ShowStageSelection(options.ToArray());
+    }
+
+    private void AddOptionIfAvailable(List<string> options, bool isLost, string optionName)
+    {
+        if (!isLost) options.Add(optionName);
     }
 
     public void ShowStageSelection(string[] options)
@@ -137,6 +152,9 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         else if (selectedOption == "Stay here") { /* 아무것도 안 함 */ }
 
         choicePanel.SetActive(false);
+
+        StageManager.Instance.LoadNextStage();
+        
         if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
     }
     
