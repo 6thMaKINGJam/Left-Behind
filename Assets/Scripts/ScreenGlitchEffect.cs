@@ -27,7 +27,6 @@ public class ScreenGlitchEffect : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {

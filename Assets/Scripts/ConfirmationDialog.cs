@@ -24,7 +24,6 @@ public class ConfirmationDialog : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -37,37 +36,16 @@ public class ConfirmationDialog : MonoBehaviour
         {
             dialogPanel.SetActive(false);
         }
-    }
-
-    void Start()
-    {
-        // 버튼 이벤트 연결 (Start에서 처리하여 Inspector 할당 후 연결)
-        SetupButtons();
-    }
-
-    private void SetupButtons()
-    {
-        // 기존 리스너 제거 후 다시 연결 (중복 방지)
+        
+        // 버튼 이벤트 연결
         if (yesButton != null)
         {
-            yesButton.onClick.RemoveAllListeners();
             yesButton.onClick.AddListener(OnYesClicked);
-            Debug.Log("[ConfirmationDialog] Yes 버튼 이벤트 연결 완료");
-        }
-        else
-        {
-            Debug.LogWarning("[ConfirmationDialog] Yes 버튼이 할당되지 않았습니다.");
         }
         
         if (noButton != null)
         {
-            noButton.onClick.RemoveAllListeners();
             noButton.onClick.AddListener(OnNoClicked);
-            Debug.Log("[ConfirmationDialog] No 버튼 이벤트 연결 완료");
-        }
-        else
-        {
-            Debug.LogWarning("[ConfirmationDialog] No 버튼이 할당되지 않았습니다.");
         }
     }
     
@@ -76,23 +54,10 @@ public class ConfirmationDialog : MonoBehaviour
     /// </summary>
     public void Show(string message, Action onYes = null, Action onNo = null)
     {
-        Debug.Log($"[ConfirmationDialog] Show 호출: {message}");
-        
-        // 버튼이 제대로 연결되어 있는지 확인
-        if (yesButton == null || noButton == null)
-        {
-            Debug.LogWarning("[ConfirmationDialog] 버튼이 할당되지 않았습니다. Inspector에서 확인하세요.");
-            SetupButtons(); // 다시 시도
-        }
-        
         // 메시지 설정
         if (messageText != null)
         {
             messageText.text = message;
-        }
-        else
-        {
-            Debug.LogWarning("[ConfirmationDialog] MessageText가 할당되지 않았습니다.");
         }
         
         // 콜백 저장
@@ -103,18 +68,10 @@ public class ConfirmationDialog : MonoBehaviour
         if (dialogPanel != null)
         {
             dialogPanel.SetActive(true);
-            Debug.Log("[ConfirmationDialog] 다이얼로그 패널 활성화");
-        }
-        else
-        {
-            Debug.LogError("[ConfirmationDialog] DialogPanel이 할당되지 않았습니다!");
         }
         
-        // 플레이어 입력 비활성화
-        if (PlayerController.Instance != null)
-        {
-            PlayerController.Instance.SetCanMove(false);
-        }
+        // 플레이어 입력 비활성화 (선택사항)
+        // PlayerController.Instance?.SetCanMove(false);
     }
     
     /// <summary>
@@ -122,8 +79,6 @@ public class ConfirmationDialog : MonoBehaviour
     /// </summary>
     public void Hide()
     {
-        Debug.Log("[ConfirmationDialog] Hide 호출");
-        
         if (dialogPanel != null)
         {
             dialogPanel.SetActive(false);
@@ -133,25 +88,8 @@ public class ConfirmationDialog : MonoBehaviour
         onYesCallback = null;
         onNoCallback = null;
         
-        // 플레이어 입력 재개
-        if (PlayerController.Instance != null)
-        {
-            PlayerController.Instance.SetCanMove(true);
-        }
-    }
-
-    void OnDestroy()
-    {
-        // 이벤트 리스너 정리
-        if (yesButton != null)
-        {
-            yesButton.onClick.RemoveAllListeners();
-        }
-        
-        if (noButton != null)
-        {
-            noButton.onClick.RemoveAllListeners();
-        }
+        // 플레이어 입력 재개 (선택사항)
+        // PlayerController.Instance?.SetCanMove(true);
     }
     
     /// <summary>
@@ -159,13 +97,8 @@ public class ConfirmationDialog : MonoBehaviour
     /// </summary>
     private void OnYesClicked()
     {
-        Debug.Log("[ConfirmationDialog] Yes 버튼 클릭됨");
-        
         // 콜백 실행
-        if (onYesCallback != null)
-        {
-            onYesCallback.Invoke();
-        }
+        onYesCallback?.Invoke();
         
         // 다이얼로그 숨기기
         Hide();
@@ -176,13 +109,8 @@ public class ConfirmationDialog : MonoBehaviour
     /// </summary>
     private void OnNoClicked()
     {
-        Debug.Log("[ConfirmationDialog] No 버튼 클릭됨");
-        
         // 콜백 실행
-        if (onNoCallback != null)
-        {
-            onNoCallback.Invoke();
-        }
+        onNoCallback?.Invoke();
         
         // 다이얼로그 숨기기
         Hide();

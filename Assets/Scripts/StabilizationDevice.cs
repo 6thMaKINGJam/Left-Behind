@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
-using UnityEngine.SceneManagement;
 
 public class StabilizationDevice : Interactable
 {
@@ -20,13 +19,9 @@ public class StabilizationDevice : Interactable
     [SerializeField] private float shakeDuration = 0.2f; // 각 연타마다 쉐이크 지속 시간
     
     [Header("UI 설정")]
-    [SerializeField] private GameObject miniGameUIPanel; // 미니게임 UI 패널 (Inspector에서 할당하거나 자동 찾기)
+    [SerializeField] private GameObject miniGameUIPanel; // 미니게임 UI 패널
     [SerializeField] private TextMeshProUGUI hitCountText; // 연타 횟수 텍스트
     [SerializeField] private TextMeshProUGUI timeRemainingText; // 남은 시간 텍스트
-    
-    [Header("UI 자동 찾기 설정")]
-    [SerializeField] private bool autoFindUIPanel = true; // UI 패널 자동 찾기 (PersistentScene에서)
-    [SerializeField] private string uiPanelName = "MiniGamePanel"; // 찾을 UI 패널 이름
     
     [Header("팝업 메시지 설정")]
     [SerializeField] private string successMessage = "안정화 장치가 깨졌다. 나아가자.";
@@ -52,141 +47,21 @@ public class StabilizationDevice : Interactable
         isBroken = false;
         IsMinigameActive = false;
         
-        // UI 패널 자동 찾기
-        RefreshUIReferences();
-        
-        // 씬 전환 시 UI 다시 찾기
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        // UI 초기화
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
     }
-
+    
     void OnDestroy()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        
         // 오브젝트가 파괴될 때 미니게임 상태 초기화
         if (IsMinigameActive)
         {
             IsMinigameActive = false;
         }
     }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        // 씬 전환 시 UI 참조 다시 찾기
-        if (autoFindUIPanel)
-        {
-            RefreshUIReferences();
-        }
-    }
-
-    /// <summary>
-    /// UI 참조 새로고침 (씬 전환 시 호출)
-    /// </summary>
-    private void RefreshUIReferences()
-    {
-        // UI 패널 자동 찾기 (Inspector에서 할당되지 않은 경우)
-        if (miniGameUIPanel == null)
-        {
-            FindMiniGameUIPanel();
-        }
-        
-        // UI 초기화: 항상 비활성화 상태로 유지
-        if (miniGameUIPanel != null)
-        {
-            miniGameUIPanel.SetActive(false);
-        }
-        else if (MinigameUIManager.Instance != null)
-        {
-            // MinigameUIManager를 통해 비활성화
-            MinigameUIManager.Instance.HideUIPanel();
-        }
-        else if (autoFindUIPanel)
-        {
-            Debug.LogWarning($"[StabilizationDevice] MiniGamePanel을 찾을 수 없습니다. " +
-                           $"PersistentScene에 '{uiPanelName}'이 있는지 확인하거나 Inspector에서 직접 할당하세요.");
-        }
-    }
-
-    /// <summary>
-    /// PersistentScene에서 MiniGamePanel 찾기
-    /// MinigameUIManager를 우선 사용하고, 없으면 직접 찾기
-    /// </summary>
-    private void FindMiniGameUIPanel()
-    {
-        // MinigameUIManager를 통해 찾기 (권장)
-        if (MinigameUIManager.Instance != null)
-        {
-            miniGameUIPanel = MinigameUIManager.Instance.GetUIPanel();
-            hitCountText = MinigameUIManager.Instance.GetHitCountText();
-            timeRemainingText = MinigameUIManager.Instance.GetTimeRemainingText();
-            
-            if (miniGameUIPanel != null)
-            {
-                Debug.Log("[StabilizationDevice] MinigameUIManager를 통해 MiniGamePanel을 찾았습니다.");
-                return;
-            }
-        }
-
-        // MinigameUIManager가 없으면 직접 찾기
-        GameObject foundPanel = GameObject.Find(uiPanelName);
-        
-        if (foundPanel != null)
-        {
-            miniGameUIPanel = foundPanel;
-            Debug.Log($"[StabilizationDevice] '{uiPanelName}'을 직접 찾았습니다: {foundPanel.name}");
-            
-            // UI 패널에서 텍스트 컴포넌트 자동 찾기 (할당되지 않은 경우)
-            if (hitCountText == null || timeRemainingText == null)
-            {
-                FindUIComponents();
-            }
-        }
-        else
-        {
-            Debug.LogWarning($"[StabilizationDevice] MiniGamePanel을 찾을 수 없습니다. " +
-                           $"PersistentScene에 MinigameUIManager 또는 '{uiPanelName}'이 있는지 확인하세요.");
-        }
-    }
-
-    /// <summary>
-    /// UI 패널 내부에서 텍스트 컴포넌트 찾기
-    /// </summary>
-    private void FindUIComponents()
-    {
-        if (miniGameUIPanel == null) return;
-
-        // hitCountText 찾기
-        if (hitCountText == null)
-        {
-            // 일반적으로 "HitCountText" 또는 "CountText" 등의 이름 사용
-            TextMeshProUGUI[] allTexts = miniGameUIPanel.GetComponentsInChildren<TextMeshProUGUI>(true);
-            foreach (var text in allTexts)
-            {
-                if (text.name.Contains("Hit") || text.name.Contains("Count") || text.name.Contains("연타"))
-                {
-                    hitCountText = text;
-                    Debug.Log($"[StabilizationDevice] HitCountText 자동 찾기: {text.name}");
-                    break;
-                }
-            }
-        }
-
-        // timeRemainingText 찾기
-        if (timeRemainingText == null)
-        {
-            TextMeshProUGUI[] allTexts = miniGameUIPanel.GetComponentsInChildren<TextMeshProUGUI>(true);
-            foreach (var text in allTexts)
-            {
-                if (text.name.Contains("Time") || text.name.Contains("시간") || text.name.Contains("Remaining"))
-                {
-                    timeRemainingText = text;
-                    Debug.Log($"[StabilizationDevice] TimeRemainingText 자동 찾기: {text.name}");
-                    break;
-                }
-            }
-        }
-    }
-    
     
     void Update()
     {
@@ -294,12 +169,8 @@ public class StabilizationDevice : Interactable
             currentPlayer.SetCanMove(false);
         }
         
-        // UI 표시 (MinigameUIManager가 있으면 그것을 사용)
-        if (MinigameUIManager.Instance != null)
-        {
-            MinigameUIManager.Instance.ShowUIPanel();
-        }
-        else if (miniGameUIPanel != null)
+        // UI 표시
+        if (miniGameUIPanel != null)
         {
             miniGameUIPanel.SetActive(true);
         }
@@ -344,12 +215,8 @@ public class StabilizationDevice : Interactable
         IsMinigameActive = false; // 미니게임 종료 상태 설정
         isBroken = true;
         
-        // UI 숨김 (MinigameUIManager가 있으면 그것을 사용)
-        if (MinigameUIManager.Instance != null)
-        {
-            MinigameUIManager.Instance.HideUIPanel();
-        }
-        else if (miniGameUIPanel != null)
+        // UI 숨김
+        if (miniGameUIPanel != null)
         {
             miniGameUIPanel.SetActive(false);
         }
@@ -393,12 +260,8 @@ public class StabilizationDevice : Interactable
         isActive = false;
         IsMinigameActive = false; // 미니게임 종료 상태 설정
         
-        // UI 숨김 (MinigameUIManager가 있으면 그것을 사용)
-        if (MinigameUIManager.Instance != null)
-        {
-            MinigameUIManager.Instance.HideUIPanel();
-        }
-        else if (miniGameUIPanel != null)
+        // UI 숨김
+        if (miniGameUIPanel != null)
         {
             miniGameUIPanel.SetActive(false);
         }
