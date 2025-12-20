@@ -235,6 +235,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 117778239f5cd4c8d93bbaeddb53f2c7, type: 3}
+--- !u!1 &347581604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7079207477047140415, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+  m_PrefabInstance: {fileID: 1028636591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &347581605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347581604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae6ea2d555d84ba3b8ac4c156de9819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canInteract: 1
+  interactionPrompt: "\uC0C1\uD638\uC791\uC6A9 (E \uB610\uB294 Space)"
+  objectName: "\uC0C1\uD638\uC791\uC6A9 \uAC00\uB2A5\uD55C \uC624\uBE0C\uC81D\uD2B8"
+  interactionMessage: "\uC774 \uC624\uBE0C\uC81D\uD2B8\uC640 \uC0C1\uD638\uC791\uC6A9\uD588\uC2B5\uB2C8\uB2E4!"
+  destroyOnInteract: 0
+  canInteractMultipleTimes: 1
+  noteName: "\uCABD\uC9C0"
+  noteDialogueLines:
+  - "\uBCF4\uBB3C\uC774 \uC0AC\uB77C\uC9C0\uBA70 \uC138\uACC4\uAC00 \uBA48\uCDC4\uB2E4\uB294
+    \uAE30\uB85D\uC774 \uC788\uB2E4..."
+  - "\uC774 \uCABD\uC9C0\uB97C \uD68D\uB4DD\uD574\uC57C\uB9CC \uB9C8\uC744 \uACBD\uACC4
+    \uBC16\uC73C\uB85C \uB098\uAC08 \uC218 \uC788\uC744 \uAC83 \uAC19\uB2E4."
+  notePortrait: {fileID: 0}
+  showPortrait: 0
 --- !u!1001 &351622098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -458,14 +489,26 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 127e8c37fa3ea4ae0a14e0a3fbd3d785, type: 3}
+    - target: {fileID: 6736339175544238782, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 5.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 6736339175544238782, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 4.22
+      objectReference: {fileID: 0}
     - target: {fileID: 7079207477047140415, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: m_Name
       value: Note
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7079207477047140415, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 347581605}
   m_SourcePrefab: {fileID: 100100000, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
 --- !u!1001 &1151198150
 PrefabInstance:
@@ -781,11 +824,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3420036139610410972, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.06
+      value: -0.89
       objectReference: {fileID: 0}
     - target: {fileID: 3420036139610410972, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.11
+      value: 7.45
       objectReference: {fileID: 0}
     - target: {fileID: 3420036139610410972, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_LocalPosition.z

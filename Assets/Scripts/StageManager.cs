@@ -13,6 +13,9 @@ public class StageManager : MonoBehaviour
     [SerializeField] private List<string> stageOrder = new List<string> { "Scene1", "Scene2", "Scene3", "Scene4", "Scene5" };
     
     private int currentStageIndex = -1; // -1은 IntroScene, 0부터가 Scene1
+    
+    // Scene1에서 Note 상호작용 완료 상태
+    private bool isNoteInteractedInScene1 = false;
 
     private void Awake()
     {
@@ -332,5 +335,22 @@ public class StageManager : MonoBehaviour
     public bool IsIntroScene()
     {
         return currentStageIndex < 0;
+    }
+    
+    /// <summary>
+    /// Scene1에서 Note 상호작용 완료 상태 설정
+    /// </summary>
+    public void SetNoteInteractedInScene1(bool interacted)
+    {
+        isNoteInteractedInScene1 = interacted;
+        Debug.Log($"[StageManager] Note 상호작용 상태 설정: {interacted}");
+    }
+    
+    /// <summary>
+    /// Scene1에서 Note 상호작용 완료 여부 확인
+    /// </summary>
+    public bool IsNoteInteractedInScene1()
+    {
+        return isNoteInteractedInScene1;
     }
 }
