@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance { get; private set; }
+    
     [Header("이동 설정")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float acceleration = 10f;
@@ -20,6 +23,21 @@ public class PlayerController : MonoBehaviour
     private Interactable currentInteractable;
     private bool canMove = true;
     
+    void Awake()
+    {
+        // 싱글톤 패턴: 이미 Player 인스턴스가 있으면 새로 생성된 것을 파괴
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+    
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -32,6 +50,24 @@ public class PlayerController : MonoBehaviour
         
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        
+        // 씬 전환 시 카메라가 Player를 따라가도록 설정
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+    
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
+        CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
+        if (cameraFollow != null)
+        {
+            cameraFollow.SetTarget(transform);
+        }
     }
     
     void Update()
@@ -110,6 +146,14 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
+        // 미니게임 진행 중이면 상호작용 오브젝트 검사하지 않음
+        if (StabilizationDevice.IsMinigameActive)
+        {
+            // 미니게임 중에는 상호작용 오브젝트 초기화
+            currentInteractable = null;
+            return;
+        }
+        
         Collider2D[] colliders;
         
         // LayerMask가 0이면 모든 레이어 검사 (설정되지 않은 경우 대비)
@@ -154,6 +198,12 @@ public class PlayerController : MonoBehaviour
             if (DialogueManager.Instance != null && DialogueManager.Instance.IsInDialogue())
             {
                 // DialogueManager에서 처리하도록 함
+                return;
+            }
+            
+            // 미니게임 진행 중이면 상호작용 차단
+            if (StabilizationDevice.IsMinigameActive)
+            {
                 return;
             }
             

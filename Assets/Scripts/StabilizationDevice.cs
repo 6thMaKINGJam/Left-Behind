@@ -1,8 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 using System.Collections;
 
 public class StabilizationDevice : Interactable
 {
+    /// <summary>
+    /// 미니게임이 현재 진행 중인지 확인 (static)
+    /// </summary>
+    public static bool IsMinigameActive { get; private set; } = false;
+    
     [Header("연타 미니게임 설정")]
     [SerializeField] private float timeLimit = 10f; // 제한 시간 (초)
     [SerializeField] private int requiredHits = 20; // 필요한 연타 횟수
@@ -10,6 +17,18 @@ public class StabilizationDevice : Interactable
     [Header("카메라 쉐이크 설정")]
     [SerializeField] private float shakeIntensity = 0.1f; // 쉐이크 강도
     [SerializeField] private float shakeDuration = 0.2f; // 각 연타마다 쉐이크 지속 시간
+    
+    [Header("UI 설정")]
+    [SerializeField] private GameObject miniGameUIPanel; // 미니게임 UI 패널
+    [SerializeField] private TextMeshProUGUI hitCountText; // 연타 횟수 텍스트
+    [SerializeField] private TextMeshProUGUI timeRemainingText; // 남은 시간 텍스트
+    
+    [Header("팝업 메시지 설정")]
+    [SerializeField] private string successMessage = "안정화 장치가 깨졌다. 나아가자.";
+    [SerializeField] private string failureMessage = "안정화 장치 해제에 실패했다. 다시 시도하자.";
+    
+    [Header("확인 다이얼로그 설정")]
+    [SerializeField] private string confirmationMessage = "안정화 장치를 해제할까?";
     
     [Header("상태 표시 (디버그용)")]
     [SerializeField] private bool showDebugInfo = true;
@@ -19,12 +38,29 @@ public class StabilizationDevice : Interactable
     private float timeRemaining = 0f; // 남은 시간
     private int hitCount = 0; // 현재 연타 횟수
     private PlayerController currentPlayer;
+    private PlayerController pendingPlayer; // 확인 다이얼로그 대기 중인 플레이어
     
     void Start()
     {
         // 초기 상태 설정
         isActive = false;
         isBroken = false;
+        IsMinigameActive = false;
+        
+        // UI 초기화
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
+    }
+    
+    void OnDestroy()
+    {
+        // 오브젝트가 파괴될 때 미니게임 상태 초기화
+        if (IsMinigameActive)
+        {
+            IsMinigameActive = false;
+        }
     }
     
     void Update()
@@ -34,6 +70,9 @@ public class StabilizationDevice : Interactable
         {
             // 시간 감소
             timeRemaining -= Time.deltaTime;
+            
+            // UI 업데이트
+            UpdateUI();
             
             // 시간 초과 시 실패
             if (timeRemaining <= 0f)
@@ -46,6 +85,19 @@ public class StabilizationDevice : Interactable
             {
                 OnHit();
             }
+        }
+    }
+    
+    private void UpdateUI()
+    {
+        if (hitCountText != null)
+        {
+            hitCountText.text = $"연타: {hitCount}/{requiredHits}";
+        }
+        
+        if (timeRemainingText != null)
+        {
+            timeRemainingText.text = $"남은 시간: {timeRemaining:F1}초";
         }
     }
     
@@ -66,14 +118,48 @@ public class StabilizationDevice : Interactable
             return;
         }
         
-        // 미니게임 시작
-        StartMiniGame(player);
+        // 확인 다이얼로그 표시
+        pendingPlayer = player;
+        ShowConfirmationDialog();
+    }
+    
+    /// <summary>
+    /// 확인 다이얼로그 표시
+    /// </summary>
+    private void ShowConfirmationDialog()
+    {
+        if (ConfirmationDialog.Instance != null)
+        {
+            ConfirmationDialog.Instance.Show(
+                confirmationMessage,
+                onYes: () => {
+                    // 예를 선택하면 미니게임 시작
+                    if (pendingPlayer != null)
+                    {
+                        StartMiniGame(pendingPlayer);
+                        pendingPlayer = null;
+                    }
+                },
+                onNo: () => {
+                    // 아니오를 선택하면 취소
+                    pendingPlayer = null;
+                }
+            );
+        }
+        else
+        {
+            // ConfirmationDialog가 없으면 바로 미니게임 시작
+            Debug.LogWarning("[StabilizationDevice] ConfirmationDialog를 찾을 수 없습니다. 바로 미니게임을 시작합니다.");
+            StartMiniGame(pendingPlayer);
+            pendingPlayer = null;
+        }
     }
     
     private void StartMiniGame(PlayerController player)
     {
         currentPlayer = player;
         isActive = true;
+        IsMinigameActive = true; // 미니게임 활성화 상태 설정
         timeRemaining = timeLimit;
         hitCount = 0;
         
@@ -82,6 +168,14 @@ public class StabilizationDevice : Interactable
         {
             currentPlayer.SetCanMove(false);
         }
+        
+        // UI 표시
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(true);
+        }
+        
+        UpdateUI();
         
         Debug.Log($"[StabilizationDevice] 연타 미니게임 시작! {timeLimit}초 안에 {requiredHits}번 연타하세요!");
         
@@ -118,9 +212,22 @@ public class StabilizationDevice : Interactable
     private void OnGameSuccess()
     {
         isActive = false;
+        IsMinigameActive = false; // 미니게임 종료 상태 설정
         isBroken = true;
         
+        // UI 숨김
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
+        
         Debug.Log("[StabilizationDevice] 성공! 장치가 부서졌습니다.");
+        
+        // 성공 팝업 메시지 표시
+        if (MinigamePopup.Instance != null)
+        {
+            MinigamePopup.Instance.ShowSuccess(successMessage);
+        }
         
         // 플레이어 이동 재개
         if (currentPlayer != null)
@@ -151,8 +258,21 @@ public class StabilizationDevice : Interactable
     private void OnGameFailed()
     {
         isActive = false;
+        IsMinigameActive = false; // 미니게임 종료 상태 설정
+        
+        // UI 숨김
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
         
         Debug.Log("[StabilizationDevice] 실패! 시간이 초과되었습니다.");
+        
+        // 실패 팝업 메시지 표시
+        if (MinigamePopup.Instance != null)
+        {
+            MinigamePopup.Instance.ShowFailure(failureMessage);
+        }
         
         // 플레이어 이동 재개
         if (currentPlayer != null)
@@ -185,23 +305,6 @@ public class StabilizationDevice : Interactable
     public override bool CanInteract()
     {
         return base.CanInteract() && !isBroken && !isActive;
-    }
-    
-    void OnGUI()
-    {
-        // 미니게임 진행 중일 때 UI 표시
-        if (isActive && !isBroken && showDebugInfo)
-        {
-            float boxWidth = 300f;
-            float boxHeight = 100f;
-            float x = Screen.width / 2f - boxWidth / 2f;
-            float y = Screen.height / 2f - boxHeight / 2f;
-            
-            GUI.Box(new Rect(x, y, boxWidth, boxHeight), "");
-            
-            string info = $"연타: {hitCount}/{requiredHits}\n남은 시간: {timeRemaining:F1}초";
-            GUI.Label(new Rect(x + 10, y + 10, boxWidth - 20, boxHeight - 20), info);
-        }
     }
 }
 
