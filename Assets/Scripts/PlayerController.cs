@@ -151,6 +151,13 @@ public class PlayerController : MonoBehaviour
     
     private void HandleInteraction()
     {
+        // 대화 상실
+        if (LossManager.Instance != null && LossManager.Instance.isDialogueLost)
+        {
+            Debug.Log("대화 능력을 상실하여 상호작용할 수 없습니다.");
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space))
         {
             // 대화 중이면 대화 진행

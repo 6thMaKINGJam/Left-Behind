@@ -35,11 +35,18 @@ public class LossManager : MonoBehaviour
     public void LoseGuidance() { isGuidanceLost = true; ApplyGuidanceLoss(); }
     public void LoseColor() { isColorLost = true; ApplyColorLoss(); }
     public void LoseSound() { isSoundLost = true; ApplySoundLoss(); }
-    
+    public void LoseVision() { isVisionLost = true; }
+    public void LoseDialogue() { isDialogueLost = true; }
+
     private void ApplyGuidanceLoss()
     {
+        // 미니맵 끄는 로직인데... 필요 없으면 지울게용
         GameObject miniMap = GameObject.Find("MiniMap");
         if (miniMap != null) miniMap.SetActive(false);
+
+        // 상호작용 아이콘 끄기
+        GameObject interactionUI = GameObject.Find("InteractionCanvas");
+        if (interactionUI != null) interactionUI.SetActive(false);
     }
 
     private void ApplyColorLoss()
@@ -62,6 +69,10 @@ public class LossManager : MonoBehaviour
         if (bgm != null && bgm.TryGetComponent<AudioSource>(out AudioSource source))
         {
             source.Stop();
+            Debug.Log("소리 상실: 배경음악(BGM)이 정지되었습니다.");
+        } else
+        {
+            Debug.LogWarning("BGMPlayer를 찾을 수 없거나 AudioSource가 없습니다.");
         }
     }
 }
