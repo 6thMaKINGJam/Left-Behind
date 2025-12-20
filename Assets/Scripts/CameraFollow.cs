@@ -64,30 +64,5 @@ public class CameraFollow : MonoBehaviour
     {
         target = newTarget;
     }
-    
-    /// <summary>
-    /// 카메라 경계를 설정합니다. 씬마다 다른 bounds를 적용할 때 사용합니다.
-    /// </summary>
-    /// <param name="useBounds">경계 사용 여부</param>
-    /// <param name="minX">최소 X 좌표</param>
-    /// <param name="maxX">최대 X 좌표</param>
-    /// <param name="minY">최소 Y 좌표</param>
-    /// <param name="maxY">최대 Y 좌표</param>
-    public void SetBounds(bool useBounds, float minX, float maxX, float minY, float maxY)
-    {
-        this.useBounds = useBounds;
-        this.minX = minX;
-        this.maxX = maxX;
-        this.minY = minY;
-        this.maxY = maxY;
-    }
-    
-    /// <summary>
-    /// 현재 카메라 경계 설정을 가져옵니다.
-    /// </summary>
-    public (bool useBounds, float minX, float maxX, float minY, float maxY) GetBounds()
-    {
-        return (useBounds, minX, maxX, minY, maxY);
-    }
 }
 

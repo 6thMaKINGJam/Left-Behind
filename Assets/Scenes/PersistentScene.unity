@@ -385,7 +385,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bf3604245a6ad4f359dbb6654db51d05, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ad2aa5b03c103445bb6bed8419b85192, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1310,7 +1310,7 @@ MonoBehaviour:
   target: {fileID: 731541098}
   offset: {x: 0, y: 0, z: -10}
   autoFindPlayer: 1
-  useBounds: 1
+  useBounds: 0
   minX: 0
   maxX: 0
   minY: 0
