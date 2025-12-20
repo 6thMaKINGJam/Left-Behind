@@ -180,20 +180,71 @@ public class StageManager : MonoBehaviour
 
         // 다음 씬 로드
         Debug.Log($"[StageManager] 다음 씬 로드 중: {nextSceneName}");
+        
+        // Build Settings에 씬이 있는지 확인
+        bool sceneExistsInBuild = false;
+        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        {
+            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+            string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+            if (sceneName == nextSceneName)
+            {
+                sceneExistsInBuild = true;
+                Debug.Log($"[StageManager] {nextSceneName} 씬이 Build Settings에 있습니다. (인덱스: {i})");
+                break;
+            }
+        }
+        
+        if (!sceneExistsInBuild)
+        {
+            Debug.LogError($"[StageManager] {nextSceneName} 씬이 Build Settings에 없습니다! File > Build Settings에서 씬을 추가하세요.");
+            yield break;
+        }
+        
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(nextSceneName, LoadSceneMode.Additive);
+        
+        if (loadOperation == null)
+        {
+            Debug.LogError($"[StageManager] {nextSceneName} 씬 로드 작업을 생성할 수 없습니다.");
+            yield break;
+        }
+        
+        // 씬 활성화 허용 (기본값이지만 명시적으로 설정)
+        loadOperation.allowSceneActivation = true;
+        
+        Debug.Log($"[StageManager] 씬 로드 시작. 진행률: {loadOperation.progress * 100f:F1}%");
         
         while (!loadOperation.isDone)
         {
+            // 진행률 로그 (0.9까지만 표시됨, 활성화되면 1.0이 됨)
+            if (loadOperation.progress < 0.9f)
+            {
+                Debug.Log($"[StageManager] 씬 로드 진행 중... {loadOperation.progress * 100f:F1}%");
+            }
             yield return null;
         }
 
+        Debug.Log($"[StageManager] 씬 로드 완료. 씬 찾는 중...");
+        
+        // 씬이 완전히 로드될 때까지 잠시 대기
+        yield return new WaitForSeconds(0.1f);
+        
         Scene nextScene = SceneManager.GetSceneByName(nextSceneName);
-        if (!nextScene.IsValid())
+        if (!nextScene.IsValid() || !nextScene.isLoaded)
         {
-            Debug.LogError($"[StageManager] {nextSceneName} 씬을 찾을 수 없습니다. Build Settings에 씬이 추가되어 있는지 확인하세요.");
-            yield break;
+            Debug.LogError($"[StageManager] {nextSceneName} 씬을 찾을 수 없거나 로드되지 않았습니다. " +
+                         $"isValid: {nextScene.IsValid()}, isLoaded: {(nextScene.IsValid() ? nextScene.isLoaded : false)}");
+            
+            // 다시 시도
+            nextScene = SceneManager.GetSceneByName(nextSceneName);
+            if (!nextScene.IsValid())
+            {
+                Debug.LogError($"[StageManager] 재시도 실패. Build Settings를 확인하세요.");
+                yield break;
+            }
         }
 
+        Debug.Log($"[StageManager] 씬 찾음: {nextScene.name}, 활성화 중...");
         SceneManager.SetActiveScene(nextScene);
         Debug.Log($"[StageManager] {nextSceneName} 씬으로 전환 완료. (현재 인덱스: {currentStageIndex})");
     }
