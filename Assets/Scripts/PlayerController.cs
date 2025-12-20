@@ -149,6 +149,14 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
+        // 미니게임 진행 중이면 상호작용 오브젝트 검사하지 않음
+        if (StabilizationDevice.IsMinigameActive)
+        {
+            // 미니게임 중에는 상호작용 오브젝트 초기화
+            currentInteractable = null;
+            return;
+        }
+        
         Collider2D[] colliders;
         
         // LayerMask가 0이면 모든 레이어 검사 (설정되지 않은 경우 대비)
@@ -200,6 +208,12 @@ public class PlayerController : MonoBehaviour
             if (DialogueManager.Instance != null && DialogueManager.Instance.IsInDialogue())
             {
                 // DialogueManager에서 처리하도록 함
+                return;
+            }
+            
+            // 미니게임 진행 중이면 상호작용 차단
+            if (StabilizationDevice.IsMinigameActive)
+            {
                 return;
             }
             

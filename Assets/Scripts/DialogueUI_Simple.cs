@@ -13,6 +13,10 @@ public class DialogueUI_Simple : MonoBehaviour
     [SerializeField] private Text dialogueText;
     [SerializeField] private Image portraitImage; // NPC 초상화 (선택사항)
     
+    [Header("Dimmer 설정")]
+    [SerializeField] private GameObject dimmerPanel; // 전체 화면 어둡게 하는 오버레이
+    [SerializeField] private bool useDimmer = true; // Dimmer 사용 여부
+    
     [Header("애니메이션 설정")]
     [SerializeField] private float typingSpeed = 0.05f;
     [SerializeField] private bool useTypingEffect = true;
@@ -35,10 +39,22 @@ public class DialogueUI_Simple : MonoBehaviour
         {
             continueIndicator.SetActive(false);
         }
+        
+        // Dimmer 초기 상태: 숨김
+        if (dimmerPanel != null)
+        {
+            dimmerPanel.SetActive(false);
+        }
     }
     
-    public void ShowDialogue(string speakerName, string dialogue, Sprite portrait = null)
+    public void ShowDialogue(string speakerName, string dialogue, Sprite portrait = null, bool showPortrait = true)
     {
+        // Dimmer 표시
+        if (useDimmer && dimmerPanel != null)
+        {
+            dimmerPanel.SetActive(true);
+        }
+        
         if (dialoguePanel != null)
         {
             dialoguePanel.SetActive(true);
@@ -51,14 +67,17 @@ public class DialogueUI_Simple : MonoBehaviour
         }
         
         // 초상화 설정
-        if (portraitImage != null && portrait != null)
+        if (portraitImage != null)
         {
-            portraitImage.sprite = portrait;
-            portraitImage.enabled = true;
-        }
-        else if (portraitImage != null)
-        {
-            portraitImage.enabled = false;
+            if (showPortrait && portrait != null)
+            {
+                portraitImage.sprite = portrait;
+                portraitImage.enabled = true;
+            }
+            else
+            {
+                portraitImage.enabled = false;
+            }
         }
         
         // 대화 텍스트 표시
@@ -111,6 +130,12 @@ public class DialogueUI_Simple : MonoBehaviour
     
     public void HideDialogue()
     {
+        // Dimmer 숨김
+        if (dimmerPanel != null)
+        {
+            dimmerPanel.SetActive(false);
+        }
+        
         if (dialoguePanel != null)
         {
             dialoguePanel.SetActive(false);
