@@ -13,6 +13,9 @@ public class StageManager : MonoBehaviour
     [SerializeField] private List<string> stageOrder = new List<string> { "Scene1", "Scene2", "Scene3", "Scene4", "Scene5" };
     
     private int currentStageIndex = -1; // -1은 IntroScene, 0부터가 Scene1
+    
+    // Scene1에서 Note 상호작용 완료 상태
+    private bool isNoteInteractedInScene1 = false;
 
     private void Awake()
     {
@@ -72,6 +75,9 @@ public class StageManager : MonoBehaviour
         }
         SceneManager.SetActiveScene(introScene);
         currentStageIndex = -1; // IntroScene 상태
+        
+        // IntroScene의 카메라 bounds 설정 적용
+        ApplySceneCameraBounds(introScene);
     }
 
     /// <summary>
@@ -114,9 +120,19 @@ public class StageManager : MonoBehaviour
             return;
         }
 
+        if (LossManager.Instance != null)
+        {
+            Debug.Log($"[StageManager] Scene{currentStageIndex + 1} 종료 - 상실 선택 화면 표시");
+            LossManager.Instance.ShowLossSelection();
+        }
+        else
+        {
+            Debug.LogWarning("[StageManager] LossManager를 찾을 수 없어 바로 다음 스테이지로 이동합니다.");
+            LoadNextStage();
+        }
         // Scene1에서는 바로 다음 스테이지로 이동 (상실 선택 없음)
         // Scene2부터 Scene5까지는 상실 선택 화면 표시
-        if (currentStageIndex >= 1 && currentStageIndex < stageOrder.Count)
+        /*if (currentStageIndex >= 1 && currentStageIndex < stageOrder.Count)
         {
             Debug.Log($"[StageManager] Scene{currentStageIndex + 1}에서 Scene{currentStageIndex + 2}로 이동 - 상실 선택 화면 표시");
             if (LossManager.Instance != null)
@@ -133,7 +149,7 @@ public class StageManager : MonoBehaviour
         {
             Debug.Log($"[StageManager] 바로 다음 스테이지로 이동 (현재 인덱스: {currentStageIndex})");
             LoadNextStage();
-        }
+        }*/
     }
 
     /// <summary>
@@ -247,6 +263,81 @@ public class StageManager : MonoBehaviour
         Debug.Log($"[StageManager] 씬 찾음: {nextScene.name}, 활성화 중...");
         SceneManager.SetActiveScene(nextScene);
         Debug.Log($"[StageManager] {nextSceneName} 씬으로 전환 완료. (현재 인덱스: {currentStageIndex})");
+        
+        // 씬의 카메라 bounds 설정 적용
+        ApplySceneCameraBounds(nextScene);
+        
+        // 씬 전환 시 플레이어 이동 제한 해제
+        // Scene1은 Scene1IntroSequence가 플레이어 이동을 제어하므로 여기서는 활성화하지 않음
+        yield return new WaitForEndOfFrame();
+        if (PlayerController.Instance != null)
+        {
+            // Scene1이 아닌 경우에만 플레이어 이동 활성화
+            if (currentStageIndex != 0)
+            {
+                PlayerController.Instance.SetCanMove(true);
+                Debug.Log("[StageManager] 새 스테이지 시작: 플레이어 이동 제한 강제 해제 완료");
+            }
+            else
+            {
+                Debug.Log("[StageManager] Scene1 시작: Scene1IntroSequence가 플레이어 이동을 제어합니다.");
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 씬에 있는 SceneCameraBounds 컴포넌트를 찾아서 MainCamera의 CameraFollow에 적용합니다.
+    /// </summary>
+    private void ApplySceneCameraBounds(Scene scene)
+    {
+        // 씬에서 SceneCameraBounds 컴포넌트 찾기
+        SceneCameraBounds sceneBounds = null;
+        GameObject[] rootObjects = scene.GetRootGameObjects();
+        
+        foreach (GameObject rootObj in rootObjects)
+        {
+            sceneBounds = rootObj.GetComponentInChildren<SceneCameraBounds>();
+            if (sceneBounds != null)
+            {
+                break;
+            }
+        }
+        
+        // MainCamera의 CameraFollow 컴포넌트 찾기
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null)
+        {
+            // MainCamera 태그가 없으면 직접 찾기
+            mainCamera = FindObjectOfType<Camera>();
+        }
+        
+        if (mainCamera == null)
+        {
+            Debug.LogWarning("[StageManager] MainCamera를 찾을 수 없습니다.");
+            return;
+        }
+        
+        CameraFollow cameraFollow = mainCamera.GetComponent<CameraFollow>();
+        if (cameraFollow == null)
+        {
+            Debug.LogWarning("[StageManager] MainCamera에 CameraFollow 컴포넌트가 없습니다.");
+            return;
+        }
+        
+        // SceneCameraBounds가 있으면 적용, 없으면 bounds 비활성화
+        if (sceneBounds != null)
+        {
+            var bounds = sceneBounds.GetBounds();
+            cameraFollow.SetBounds(bounds.useBounds, bounds.minX, bounds.maxX, bounds.minY, bounds.maxY);
+            Debug.Log($"[StageManager] 씬 '{scene.name}'의 카메라 bounds 적용: useBounds={bounds.useBounds}, " +
+                     $"X({bounds.minX}~{bounds.maxX}), Y({bounds.minY}~{bounds.maxY})");
+        }
+        else
+        {
+            // SceneCameraBounds가 없으면 bounds 비활성화
+            cameraFollow.SetBounds(false, 0f, 0f, 0f, 0f);
+            Debug.Log($"[StageManager] 씬 '{scene.name}'에 SceneCameraBounds가 없어 카메라 bounds를 비활성화했습니다.");
+        }
     }
 
     /// <summary>
@@ -271,5 +362,22 @@ public class StageManager : MonoBehaviour
     public bool IsIntroScene()
     {
         return currentStageIndex < 0;
+    }
+    
+    /// <summary>
+    /// Scene1에서 Note 상호작용 완료 상태 설정
+    /// </summary>
+    public void SetNoteInteractedInScene1(bool interacted)
+    {
+        isNoteInteractedInScene1 = interacted;
+        Debug.Log($"[StageManager] Note 상호작용 상태 설정: {interacted}");
+    }
+    
+    /// <summary>
+    /// Scene1에서 Note 상호작용 완료 여부 확인
+    /// </summary>
+    public bool IsNoteInteractedInScene1()
+    {
+        return isNoteInteractedInScene1;
     }
 }
