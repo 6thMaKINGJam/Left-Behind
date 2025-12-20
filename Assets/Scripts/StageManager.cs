@@ -258,6 +258,13 @@ public class StageManager : MonoBehaviour
         Debug.Log($"[StageManager] 씬 찾음: {nextScene.name}, 활성화 중...");
         SceneManager.SetActiveScene(nextScene);
         Debug.Log($"[StageManager] {nextSceneName} 씬으로 전환 완료. (현재 인덱스: {currentStageIndex})");
+
+        yield return new WaitForEndOfFrame();
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.SetCanMove(true);
+            Debug.Log("[StageManager] 새 스테이지 시작: 플레이어 이동 제한 강제 해제 완료");
+        }
     }
 
     /// <summary>

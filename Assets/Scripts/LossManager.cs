@@ -354,7 +354,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
         choicePanel.SetActive(false);
 
-        if (!selectedOption.Contains("머무르기") && !selectedOption.Contains("Stay"))
+        if (!selectedOption.Contains("머무르기"))
         {
             if (StageManager.Instance != null)
             {
