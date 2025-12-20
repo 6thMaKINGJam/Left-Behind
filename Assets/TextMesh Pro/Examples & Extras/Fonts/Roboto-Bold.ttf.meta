@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold.ttf.meta
 guid: 4beb055f07aaff244873dec698d0363e
+========
+guid: a6bb3db235b05e042947d30c2698bbe5
+>>>>>>>> origin/5thMergeTry:Assets/TextMesh Pro/Fonts/ThinDungGeunMo.ttf.meta
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4

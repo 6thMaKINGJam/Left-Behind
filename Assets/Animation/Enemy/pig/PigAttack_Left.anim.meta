@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animation/Enemy/pig/PigAttack_Left.anim.meta
 guid: 5ad3212ac320c4f7eaba71ae5211a4a5
+========
+guid: b302a10845b31413fb28a04397d53a81
+>>>>>>>> origin/5thMergeTry:Assets/Animation/Enemy/pig/PigAttack_Down.anim.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 7400000

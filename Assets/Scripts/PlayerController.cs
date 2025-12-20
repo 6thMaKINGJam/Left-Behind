@@ -106,9 +106,13 @@ public class PlayerController : MonoBehaviour
     private void Move()
     {
         // 현재 속도 결정
-        //float currentMaxSpeed = (LossManager.Instance != null && LossManager.Instance.isSpeedLost) ? moveSpeed * speedMul : moveSpeed;
-        float currentMaxSpeed = moveSpeed * speedMul;
-
+        // LossManager의 속도 상실과 speedMul 모두 고려
+        float speedMultiplier = speedMul;
+        if (LossManager.Instance != null && LossManager.Instance.isSpeedLost)
+        {
+            speedMultiplier *= 0.3f; // 속도 상실 시 추가 감소
+        }
+        float currentMaxSpeed = moveSpeed * speedMultiplier;
         // 결정된 속도로 targetVelocity 계산
         Vector2 targetVelocity = moveInput * currentMaxSpeed;
         

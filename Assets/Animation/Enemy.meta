@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animation/Enemy.meta
 guid: 2c89530e170cf4893b2fc564fc0277a8
+========
+guid: 321228302523743358393d26683fde9d
+>>>>>>>> origin/5thMergeTry:Assets/Audio.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
