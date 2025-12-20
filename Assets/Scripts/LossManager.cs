@@ -255,15 +255,15 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         int stageNumber = StageManager.Instance.GetCurrentStageNumber();
         Debug.Log($"[LossManager] 현재 스테이지 번호: {stageNumber}");
 
-        if (stageNumber >= 2) AddOptionIfAvailable(options, isGuidanceLost, "Lose Guidance");
+        if (stageNumber >= 2) AddOptionIfAvailable(options, isGuidanceLost, "안내 상실");
         if (stageNumber >= 3)
         {
-            AddOptionIfAvailable(options, isSoundLost, "Lose Sound");
-            AddOptionIfAvailable(options, isColorLost, "Lose Color");
+            AddOptionIfAvailable(options, isSoundLost, "소리 상실");
+            AddOptionIfAvailable(options, isColorLost, "색감 상실");
         }
-        if (stageNumber >= 4) AddOptionIfAvailable(options, isDialogueLost, "Lose Dialogue");
-        if (stageNumber >= 5) AddOptionIfAvailable(options, isVisionLost, "Lose Vision");
-        if (stageNumber >= 6) AddOptionIfAvailable(options, isSpeedLost, "Reduce Speed");
+        if (stageNumber >= 4) AddOptionIfAvailable(options, isDialogueLost, "대화 상실");
+        if (stageNumber >= 5) AddOptionIfAvailable(options, isVisionLost, "시야 상실");
+        if (stageNumber >= 6) AddOptionIfAvailable(options, isSpeedLost, "이동능력 감소");
 
         if (options.Count == 0 && stageNumber < 2) {
             Debug.Log("[LossManager] 선택할 옵션이 없어 바로 다음 스테이지로 이동합니다.");
@@ -271,7 +271,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
             return;
         }
 
-        options.Add("Stay here");
+        options.Add("아무것도 잃지 않고 머무르기");
         ShowStageSelection(options.ToArray());
     }
 
@@ -344,17 +344,32 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
     {
         string selectedOption = buttonTexts[index].text;
 
-        if (selectedOption == "Lose Guidance") LoseGuidance();
-        else if (selectedOption == "Lose Color") LoseColor();
-        else if (selectedOption == "Lose Sound") LoseSound();
-        else if (selectedOption == "Lose Dialogue") LoseDialogue();
-        else if (selectedOption == "Lose Vision") LoseVision();
-        else if (selectedOption == "Reduce Speed") LoseSpeed();
-        else if (selectedOption == "Stay here") { /* 아무것도 안 함 */ }
+        if (selectedOption.Contains("안내")) LoseGuidance();
+        else if (selectedOption.Contains("색")) LoseColor();
+        else if (selectedOption.Contains("소리")) LoseSound();
+        else if (selectedOption.Contains("대화")) LoseDialogue();
+        else if (selectedOption.Contains("시야")) LoseVision();
+        else if (selectedOption.Contains("이동")) LoseSpeed();
+        else if (selectedOption.Contains("아무")) { /* 아무것도 안 함 */ }
 
         choicePanel.SetActive(false);
 
-        if (StageManager.Instance != null)
+        if (!selectedOption.Contains("머무르기") && !selectedOption.Contains("Stay"))
+        {
+            if (StageManager.Instance != null)
+            {
+                Debug.Log("[LossManager] StageManager.LoadNextStage() 실행!");
+                StageManager.Instance.LoadNextStage();
+            }
+        }
+        else
+        {
+            // 머무르기를 선택한 경우에만 이동 제한을 풀어줌
+            if (PlayerController.Instance != null) 
+                PlayerController.Instance.SetCanMove(true);
+        }
+
+        /*if (StageManager.Instance != null)
         {
             StageManager.Instance.LoadNextStage();
         }
@@ -367,7 +382,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         //StageManager.Instance.LoadNextStage();
         
         //if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
-    }
+    */}
     
     public void LoseSpeed()
     {

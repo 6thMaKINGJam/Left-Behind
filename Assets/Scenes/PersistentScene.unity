@@ -619,6 +619,7 @@ MonoBehaviour:
   stageOrder:
   - Scene1
   - Scene2
+  - 3
   - Scene4
   - Scene5
   - Scene6
@@ -1743,6 +1744,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 282093760}
     - target: {fileID: 9035154397743169022, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
+      propertyPath: buttonTexts.Array.data[5]
+      value: 
+      objectReference: {fileID: 2112673830}
+    - target: {fileID: 9035154397743169022, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
+      propertyPath: buttonTexts.Array.data[6]
+      value: 
+      objectReference: {fileID: 2042330000}
+    - target: {fileID: 9035154397743169022, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
       propertyPath: selectionButtons.Array.size
       value: 7
       objectReference: {fileID: 0}
@@ -1766,6 +1775,14 @@ PrefabInstance:
       propertyPath: selectionButtons.Array.data[4]
       value: 
       objectReference: {fileID: 1657404257}
+    - target: {fileID: 9035154397743169022, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
+      propertyPath: selectionButtons.Array.data[5]
+      value: 
+      objectReference: {fileID: 848626281}
+    - target: {fileID: 9035154397743169022, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
+      propertyPath: selectionButtons.Array.data[6]
+      value: 
+      objectReference: {fileID: 578421311}
     - target: {fileID: 9048361270352339153, guid: 692ef9488ab4040b698764307c4f2fb6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
