@@ -107,12 +107,13 @@ public class PigController : MonoBehaviour
             animator.SetTrigger("Attack"); 
             //StartCoroutine(WaitCoroutine());
 
-            yield return new WaitForSeconds(attackDelay); 
+            
             if(isAttackZone && player != null){
                 PlayerStat.instance.Hit(atk); 
                 AudioManager.instance.Play(AttackSound); 
                 Debug.Log("소리 나옴"); 
             }
+            yield return new WaitForSeconds(attackDelay); 
         }
         attackCoroutine = null; 
     }

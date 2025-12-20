@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI; 
 
 public class PlayerStat : MonoBehaviour
 {
 
     public static PlayerStat instance; 
-    public int hp; 
-    public int currentHp; 
-    public int mp; 
-    public int currentMp; 
+    public Slider hpSlider; 
+    public int maxHP; //max hp 
+    public int currentHP;  //현재 hp 
+    public float hp ;
     public int atk; //공격력
     public int def; //방어력..
     public string dmgSound; 
@@ -17,10 +18,23 @@ public class PlayerStat : MonoBehaviour
 
     
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-        instance = this; 
-        hp=currentHp; 
+        if(instance == null)
+            instance = this; 
+
+        else Destroy(gameObject);
+
+    }
+
+    void Start(){
+        hpSlider.value=(float)currentHP/(float)maxHP;
+    }
+
+    public void Update(){
+        HandleHP(); 
+        if(currentHP<=0) GameOver(); 
+
 
     }
     public void Hit(int _enemyAtk){
@@ -29,19 +43,30 @@ public class PlayerStat : MonoBehaviour
             dmg=1; 
         else 
             dmg = _enemyAtk - def ; 
-        currentHp -= dmg; 
+        currentHP -= dmg; 
 
-        if(currentHp<=0)
+        if(currentHP<=0)
             Debug.Log("체력 0 미만, 게임 오버 "); 
 
         //타격 오디오 넣기 
+        //딴데서 넣음 
 
 
-        //타격 메시지 띄우기 
     
         StartCoroutine(HitCoroutine()); 
         
+
    }
+
+   void HandleHP(){
+    hp = (float)currentHP/(float)maxHP;
+    hpSlider.value = Mathf.Lerp(hpSlider.value, hp, Time.deltaTime*5f); 
+   }
+
+   private void GameOver(){
+    Debug.Log("game over"); 
+  }
+
 
    IEnumerator HitCoroutine(){
         Color color = GetComponent<SpriteRenderer>().color; 
@@ -64,9 +89,6 @@ public class PlayerStat : MonoBehaviour
         GetComponent<SpriteRenderer>().color = color; 
    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
+    
 }
