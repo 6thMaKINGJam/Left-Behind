@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 using System.Collections;
 
 public class StabilizationDevice : Interactable
@@ -10,6 +12,11 @@ public class StabilizationDevice : Interactable
     [Header("카메라 쉐이크 설정")]
     [SerializeField] private float shakeIntensity = 0.1f; // 쉐이크 강도
     [SerializeField] private float shakeDuration = 0.2f; // 각 연타마다 쉐이크 지속 시간
+    
+    [Header("UI 설정")]
+    [SerializeField] private GameObject miniGameUIPanel; // 미니게임 UI 패널
+    [SerializeField] private TextMeshProUGUI hitCountText; // 연타 횟수 텍스트
+    [SerializeField] private TextMeshProUGUI timeRemainingText; // 남은 시간 텍스트
     
     [Header("상태 표시 (디버그용)")]
     [SerializeField] private bool showDebugInfo = true;
@@ -25,6 +32,12 @@ public class StabilizationDevice : Interactable
         // 초기 상태 설정
         isActive = false;
         isBroken = false;
+        
+        // UI 초기화
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
     }
     
     void Update()
@@ -34,6 +47,9 @@ public class StabilizationDevice : Interactable
         {
             // 시간 감소
             timeRemaining -= Time.deltaTime;
+            
+            // UI 업데이트
+            UpdateUI();
             
             // 시간 초과 시 실패
             if (timeRemaining <= 0f)
@@ -46,6 +62,19 @@ public class StabilizationDevice : Interactable
             {
                 OnHit();
             }
+        }
+    }
+    
+    private void UpdateUI()
+    {
+        if (hitCountText != null)
+        {
+            hitCountText.text = $"연타: {hitCount}/{requiredHits}";
+        }
+        
+        if (timeRemainingText != null)
+        {
+            timeRemainingText.text = $"남은 시간: {timeRemaining:F1}초";
         }
     }
     
@@ -82,6 +111,14 @@ public class StabilizationDevice : Interactable
         {
             currentPlayer.SetCanMove(false);
         }
+        
+        // UI 표시
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(true);
+        }
+        
+        UpdateUI();
         
         Debug.Log($"[StabilizationDevice] 연타 미니게임 시작! {timeLimit}초 안에 {requiredHits}번 연타하세요!");
         
@@ -120,6 +157,12 @@ public class StabilizationDevice : Interactable
         isActive = false;
         isBroken = true;
         
+        // UI 숨김
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
+        
         Debug.Log("[StabilizationDevice] 성공! 장치가 부서졌습니다.");
         
         // 플레이어 이동 재개
@@ -151,6 +194,12 @@ public class StabilizationDevice : Interactable
     private void OnGameFailed()
     {
         isActive = false;
+        
+        // UI 숨김
+        if (miniGameUIPanel != null)
+        {
+            miniGameUIPanel.SetActive(false);
+        }
         
         Debug.Log("[StabilizationDevice] 실패! 시간이 초과되었습니다.");
         
@@ -185,23 +234,6 @@ public class StabilizationDevice : Interactable
     public override bool CanInteract()
     {
         return base.CanInteract() && !isBroken && !isActive;
-    }
-    
-    void OnGUI()
-    {
-        // 미니게임 진행 중일 때 UI 표시
-        if (isActive && !isBroken && showDebugInfo)
-        {
-            float boxWidth = 300f;
-            float boxHeight = 100f;
-            float x = Screen.width / 2f - boxWidth / 2f;
-            float y = Screen.height / 2f - boxHeight / 2f;
-            
-            GUI.Box(new Rect(x, y, boxWidth, boxHeight), "");
-            
-            string info = $"연타: {hitCount}/{requiredHits}\n남은 시간: {timeRemaining:F1}초";
-            GUI.Label(new Rect(x + 10, y + 10, boxWidth - 20, boxHeight - 20), info);
-        }
     }
 }
 
