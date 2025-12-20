@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+
+    private float speedMul = 1f; //속도에 곱할 값 (속도 감소 함수에서 씀)
     
     [Header("상호작용 설정")]
     [SerializeField] private float interactionRange = 1f;
@@ -103,7 +105,13 @@ public class PlayerController : MonoBehaviour
     private void Move()
     {
         // 현재 속도 결정
-        float currentMaxSpeed = (LossManager.Instance != null && LossManager.Instance.isSpeedLost) ? moveSpeed * 0.3f : moveSpeed;
+        // LossManager의 속도 상실과 speedMul 모두 고려
+        float speedMultiplier = speedMul;
+        if (LossManager.Instance != null && LossManager.Instance.isSpeedLost)
+        {
+            speedMultiplier *= 0.3f; // 속도 상실 시 추가 감소
+        }
+        float currentMaxSpeed = moveSpeed * speedMultiplier;
         // 결정된 속도로 targetVelocity 계산
         Vector2 targetVelocity = moveInput * currentMaxSpeed;
         
@@ -259,6 +267,14 @@ public class PlayerController : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, interactionRange);
+    }
+
+    public void SetSpeedMultiplier(float multiple){
+        speedMul = Mathf.Clamp(multiple, 0.05f, 1f); //정지하거나 빨라지지 않게 
+    }
+
+    public void ResetSpeedMultiplier(){
+        speedMul = 1f; 
     }
 }
 
