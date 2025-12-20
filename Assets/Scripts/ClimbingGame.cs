@@ -67,12 +67,15 @@ public class ClimbingGame : MonoBehaviour
 
     public void OnResultButtonClick()
     {
-        if (resultText.text.Contains("성공"))
+        Time.timeScale = 1f;
+
+        if (!resultText.text.Contains("성공"))
         {
-            SceneManager.LoadScene(nextSceneName);
+            Destroy(gameObject); 
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         } else
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene(nextSceneName);
         }
     }
 
