@@ -8,8 +8,8 @@ using UnityEngine.SceneManagement;
 public class ClimbingGame : MonoBehaviour
 {
     [Header("설정 값")]
-    public float slideSpeed = 2.0f;
-    public float upwardForce = 0.5f;
+    public float slideSpeed = 1.0f;
+    public float upwardForce = 1.5f;
     public float targetY = 10.0f;
     public float failY = -5.0f;
     public string nextSceneName = "PersistentScene";
@@ -22,12 +22,27 @@ public class ClimbingGame : MonoBehaviour
 
     private bool isGameOver = false;
 
+    
+
+
+    private void Start() {
+        if(PlayerController.Instance != null){
+           PlayerController.Instance.enabled = false; 
+           if(PlayerController.Instance.TryGetComponent(out Rigidbody2D rb)){
+            rb.simulated = false; 
+           }
+        }
+
+        
+    }
     // Update is called once per frame
     void Update()
     {
         if (isGameOver) return;
 
         transform.Translate(Vector3.down * slideSpeed * Time.deltaTime);
+
+        
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -63,6 +78,7 @@ public class ClimbingGame : MonoBehaviour
         resultPanel.SetActive(true);
         resultText.text = message;
         if (buttonText != null) buttonText.text = btnText;
+        PlayerController.Instance.enabled = true; 
     }
 
     public void OnResultButtonClick()

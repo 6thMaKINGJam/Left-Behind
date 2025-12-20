@@ -642,6 +642,7 @@ MonoBehaviour:
   stageOrder:
   - Scene1
   - Scene2
+  - 3
   - Scene4
   - Scene5
   - Scene6

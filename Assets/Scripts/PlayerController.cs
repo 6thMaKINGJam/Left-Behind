@@ -313,11 +313,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
-        // 다른 씬에서는 Player 활성화
-        if (!gameObject.activeSelf)
-        {
-            gameObject.SetActive(true);
-        }
+        // ClimbingGame에서 Start()로 직접 제어하므로 자동 활성화 로직 제거
         
         // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
         CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
