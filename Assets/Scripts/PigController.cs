@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PigController : MonoBehaviour
 {
-    [SerializeField] private float chaseSpeed = 8f;
+    [SerializeField] private float chaseSpeed = 5f;
 
     public int atk;
     public float attackDelay = 0.4f;
@@ -47,7 +47,7 @@ public class PigController : MonoBehaviour
         
         if (animator != null) animator.SetBool("Run", true);
 
-        float duration = 1f;
+        float duration = 0.5f;
         float timer = 0f;
 
         while (timer < duration) {
