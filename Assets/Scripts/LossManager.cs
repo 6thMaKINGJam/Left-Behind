@@ -7,6 +7,10 @@ public class LossManager : MonoBehaviour
 {
     public static LossManager Instance;
 
+    [Header("Settings")]
+    public PostProcessVolume globalVolume;
+    
+
     [Header("Loss States")]
     public bool isGuidanceLost = false;
     public bool isColorLost = false;
@@ -33,12 +37,19 @@ public class LossManager : MonoBehaviour
 
     private void ApplyColorLoss()
     {
-        // 이거 아직 짜는 중입니다
+        if (globalVolume != null && globalVolume.profile.TryGetSettings(out ColorGrading colorGrading))
+        {
+            colorGrading.saturation.value = -100f;
+
+        }
     }
 
     private void ApplySoundLoss()
     {
         GameObject bgm = GameObject.Find("BGMPlayer");
-        if (bgm != null) bgm.GetComponent<AudioSource>().Stop(); 
+        if (bgm != null && bgm.TryGetComponent<AudioSource>(out AudioSource source))
+        {
+            source.Stop();
+        }
     }
 }
