@@ -10,7 +10,7 @@ public class PlayerStat : MonoBehaviour
     public Slider hpSlider; 
     public int maxHP; //max hp 
     public int currentHP;  //현재 hp 
-    public float hp ;
+    private float hp ;
     public int atk; //공격력
     public int def; //방어력..
     public string dmgSound; 

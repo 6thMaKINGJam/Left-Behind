@@ -10,11 +10,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float acceleration = 10f;
     [SerializeField] private float deceleration = 10f;
     
+    
     private Vector2 moveInput;
     private Vector2 currentVelocity;
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+
+    private float multiple = 1f; //속도에 곱할 값 (속도 감소 함수에서 씀)
     
     [Header("상호작용 설정")]
     [SerializeField] private float interactionRange = 1f;
@@ -259,6 +262,14 @@ public class PlayerController : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, interactionRange);
+    }
+
+    public void SetSpeedMultiplier(float multiple){
+        multiple = Mathf.Clamp(multiple, 0.05f, 1f); //(최솟값, 가변값, 최대값)
+    }
+
+    public void ResetMultiplier(){
+        multiple = 1f; 
     }
 }
 
