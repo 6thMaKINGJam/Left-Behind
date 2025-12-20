@@ -17,6 +17,8 @@ public class LossManager : MonoBehaviour
     public GameObject globalVolume; // Post Processing Stack이 없을 경우 대비
 #endif
     
+    [Header("UI Settings")]
+    public GameObject choicePanel;
 
     [Header("Loss States")]
     public bool isGuidanceLost = false;
@@ -74,5 +76,20 @@ public class LossManager : MonoBehaviour
         {
             Debug.LogWarning("BGMPlayer를 찾을 수 없거나 AudioSource가 없습니다.");
         }
+    }
+
+    public void ShowLossSelection()
+    {
+        if (choicePanel != null)
+    {
+        choicePanel.SetActive(true);
+
+        GameObject dialogueUI = GameObject.Find("DialogueCanvas");
+        if (dialogueUI != null) dialogueUI.SetActive(false);
+
+        // 플레이어 멈추기 (이미 있다면 생략 가능)
+        PlayerController player = FindObjectOfType<PlayerController>();
+        if (player != null) player.SetCanMove(false);
+    }
     }
 }
