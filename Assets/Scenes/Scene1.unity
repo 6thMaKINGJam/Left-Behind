@@ -130,6 +130,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2063953349259584279, guid: 117778239f5cd4c8d93bbaeddb53f2c7, type: 3}
+      propertyPath: cameraShakeIntensity
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5233449363294352040, guid: 117778239f5cd4c8d93bbaeddb53f2c7, type: 3}
       propertyPath: m_Name
       value: MapBoundary
@@ -395,7 +399,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 0}
-  smoothSpeed: 0.125
   offset: {x: 0, y: 0, z: -10}
   autoFindPlayer: 1
   useBounds: 0

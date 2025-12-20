@@ -230,10 +230,20 @@ public class StabilizationDevice : Interactable
     {
         if (!CanInteract()) return;
         
-        // 이미 부서진 장치는 상호작용 불가
+        // 이미 부서진 장치(미니게임 클리어됨)인 경우
         if (isBroken)
         {
-            Debug.Log("[StabilizationDevice] 장치가 이미 부서졌습니다.");
+            Debug.Log("[StabilizationDevice] 장치가 이미 부서졌습니다. 다음 지역으로 나아가자 팝업 표시");
+            
+            // '다음 지역으로 나아가자' 팝업 표시
+            if (MinigamePopup.Instance != null)
+            {
+                MinigamePopup.Instance.ShowSuccess("다음 지역으로 나아가자");
+            }
+            else
+            {
+                Debug.Log("[StabilizationDevice] 다음 지역으로 나아가자");
+            }
             return;
         }
         
@@ -441,7 +451,16 @@ public class StabilizationDevice : Interactable
     
     public override bool CanInteract()
     {
-        return base.CanInteract() && !isBroken && !isActive;
+        // 이미 부서진 경우에도 상호작용 가능 (팝업 표시용)
+        return base.CanInteract() && !isActive;
+    }
+
+    /// <summary>
+    /// 미니게임을 클리어했는지 확인 (public)
+    /// </summary>
+    public bool IsCleared()
+    {
+        return isBroken;
     }
 }
 
