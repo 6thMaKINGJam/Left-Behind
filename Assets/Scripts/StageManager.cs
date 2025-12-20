@@ -268,11 +268,20 @@ public class StageManager : MonoBehaviour
         ApplySceneCameraBounds(nextScene);
         
         // 씬 전환 시 플레이어 이동 제한 해제
+        // Scene1은 Scene1IntroSequence가 플레이어 이동을 제어하므로 여기서는 활성화하지 않음
         yield return new WaitForEndOfFrame();
         if (PlayerController.Instance != null)
         {
-            PlayerController.Instance.SetCanMove(true);
-            Debug.Log("[StageManager] 새 스테이지 시작: 플레이어 이동 제한 강제 해제 완료");
+            // Scene1이 아닌 경우에만 플레이어 이동 활성화
+            if (currentStageIndex != 0)
+            {
+                PlayerController.Instance.SetCanMove(true);
+                Debug.Log("[StageManager] 새 스테이지 시작: 플레이어 이동 제한 강제 해제 완료");
+            }
+            else
+            {
+                Debug.Log("[StageManager] Scene1 시작: Scene1IntroSequence가 플레이어 이동을 제어합니다.");
+            }
         }
     }
     
