@@ -48,7 +48,34 @@ public class PlayerController : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
-   
+    
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // IntroScene에서는 Player 비활성화
+        if (scene.name == "IntroScene")
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+        
+        // 다른 씬에서는 Player 활성화
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+        
+        // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
+        CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
+        if (cameraFollow != null)
+        {
+            cameraFollow.SetTarget(transform);
+        }
+    }
     
     void Update()
     {

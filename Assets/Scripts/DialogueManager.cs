@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class DialogueManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
@@ -38,7 +40,31 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         
-        // DialogueUI 자동 찾기 (없으면 경고)
+        // DialogueUI 자동 찾기
+        RefreshDialogueUI();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // PersistentScene에 UI가 있으면 씬 전환 시 재찾을 필요 없음
+        // Inspector에서 설정되지 않았을 경우에만 재찾기
+        if (dialogueUI == null && dialogueUI_Simple == null)
+        {
+            RefreshDialogueUI();
+        }
+    }
+
+    private void RefreshDialogueUI()
+    {
+        // Inspector에서 설정되지 않은 경우에만 자동 찾기
         if (dialogueUI == null)
         {
             dialogueUI = FindObjectOfType<DialogueUI>();
@@ -51,7 +77,13 @@ public class DialogueManager : MonoBehaviour
         
         if (dialogueUI == null && dialogueUI_Simple == null)
         {
-            Debug.LogWarning("DialogueUI 또는 DialogueUI_Simple을 찾을 수 없습니다. 씬에 대화 UI가 있는지 확인하세요.");
+            Debug.LogWarning("[DialogueManager] DialogueUI 또는 DialogueUI_Simple을 찾을 수 없습니다. " +
+                           "PersistentScene에 DialogueCanvas를 배치하거나 Inspector에서 직접 할당해주세요.");
+        }
+        else
+        {
+            Debug.Log("[DialogueManager] DialogueUI를 찾았습니다. " +
+                     (dialogueUI != null ? dialogueUI.name : dialogueUI_Simple.name));
         }
     }
     
