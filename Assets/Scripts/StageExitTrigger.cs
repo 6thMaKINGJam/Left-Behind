@@ -7,7 +7,7 @@ public class StageExitTrigger : MonoBehaviour
 {
     public int stageNumber;
 
-    private void OnTriggerEnter(Collider2D other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
