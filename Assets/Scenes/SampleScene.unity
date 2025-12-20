@@ -1675,7 +1675,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: c07490c262be24b3fa166b0ccce3b0c8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 84c93b06ecf72478394be6b709ca7b87, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2231,7 +2231,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 49ae64886818f4688a295fce7e062c6a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1c7c8c427f8f94f26b37db2916a720ee, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3093,7 +3093,7 @@ MonoBehaviour:
   - HI!
   - "\uC774\uAC74 \uAC00\uC9DC \uBCF4\uBB3C\uC0C1\uC790\uC57C."
   - "\uB9DB\uC788\uB294 \uC0CC\uB4DC\uC704\uCE58!"
-  npcPortrait: {fileID: 21300000, guid: 2434871042374419885fc3a2ed9f5621, type: 3}
+  npcPortrait: {fileID: 21300000, guid: 0245f8b00677543dda7cca659180bd8a, type: 3}
   showPortrait: 1
 --- !u!4 &1659239886
 Transform:
@@ -3166,7 +3166,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.3, y: 11.54}
+    oldSize: {x: 15.82, y: 15.2}
     newSize: {x: 5.3, y: 11.54}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3216,7 +3216,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 1a679f9f15bef41179056a28fd363e79, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 260bcf7ee9f2f4e3f9d177d89c844438, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
