@@ -313,6 +313,19 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
+        // 씬 전환 시 플레이어 위치를 (0, 0)으로 초기화
+        transform.position = new Vector3(0, 0, transform.position.z);
+        
+        // 이동 상태 초기화
+        isMoving = false;
+        moveInput = Vector2.zero;
+        
+        // 애니메이션 상태 초기화
+        if (animator != null)
+        {
+            animator.SetBool("Walking", false);
+        }
+        
         // ClimbingGame에서 Start()로 직접 제어하므로 자동 활성화 로직 제거
         
         // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
