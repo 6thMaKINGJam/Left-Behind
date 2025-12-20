@@ -1263,10 +1263,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8de2d38d3be25c047b912899c0e96e12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slideSpeed: 2
-  upwardForce: 0.5
+  slideSpeed: 3
+  upwardForce: 0.8
   targetY: 10
-  failY: -20
+  failY: -10
   nextSceneName: PersistentScene
   progressSlider: {fileID: 16824454}
   resultPanel: {fileID: 280892209}
@@ -1329,7 +1329,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.3, y: 11.54}
+    oldSize: {x: 15.82, y: 15.2}
     newSize: {x: 5.3, y: 11.54}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1379,7 +1379,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 100
-  m_Sprite: {fileID: 21300000, guid: 1a679f9f15bef41179056a28fd363e79, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 99003157201f94d4da97aa869f9ca474, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1431,6 +1431,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   gridSize: 1
+  backSprite: {fileID: 21300000, guid: 99003157201f94d4da97aa869f9ca474, type: 3}
   interactionRange: 2
   interactableLayer:
     serializedVersion: 2
@@ -1449,55 +1450,6 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.12489763, y: 0.02833982, z: -0.0019514064}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1911488835
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1911488837}
-  - component: {fileID: 1911488836}
-  m_Layer: 0
-  m_Name: SceneCameraBounds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1911488836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1911488835}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8f0a8f0a3064fe7bf9254b064f915d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  useBounds: 1
-  minX: -3.82
-  maxX: 3.66
-  minY: -11.1
-  maxY: 13.82
---- !u!4 &1911488837
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1911488835}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.5405626, y: -3.352852, z: -10.072086}
-  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1650,4 +1602,3 @@ SceneRoots:
   - {fileID: 469231853}
   - {fileID: 1890095356}
   - {fileID: 912769410}
-  - {fileID: 1911488837}
