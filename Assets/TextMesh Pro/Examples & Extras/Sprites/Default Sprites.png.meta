@@ -1,5 +1,4 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
 guid: a0fc465d6cf04254a2938578735e2383
 TextureImporter:
   fileIDToRecycleName:
@@ -19,16 +18,9 @@ TextureImporter:
     21300026: Default Sprite Asset_15
   externalObjects: {}
   serializedVersion: 7
-========
-guid: fc0f792847646438da0a46977df3e858
-TextureImporter:
-  internalIDToNameTable: []
-  externalObjects: {}
-  serializedVersion: 13
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -42,20 +34,13 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
-    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
-========
-  vTOnly: 0
-  ignoreMipmapLimit: 0
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
   seamlessCubemap: 0
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
   textureFormat: -1
   maxTextureSize: 512
   textureSettings:
@@ -63,15 +48,6 @@ TextureImporter:
     filterMode: -1
     aniso: 16
     mipBias: -100
-========
-  textureFormat: 1
-  maxTextureSize: 2048
-  textureSettings:
-    serializedVersion: 2
-    filterMode: 1
-    aniso: 1
-    mipBias: 0
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -89,22 +65,16 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 0
   textureShape: 1
   singleChannelComponent: 0
-  flipbookRows: 1
-  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
-  ignorePngGamma: 0
-  applyGammaDecoding: 0
-  swizzle: 50462976
-  cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 2
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -112,12 +82,9 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
-    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 2
     buildTarget: Standalone
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
     maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
@@ -141,9 +108,6 @@ TextureImporter:
   - serializedVersion: 2
     buildTarget: Android
     maxTextureSize: 512
-========
-    maxTextureSize: 2048
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -173,14 +137,11 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
-    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_0
       rect:
         serializedVersion: 2
@@ -208,15 +169,6 @@ TextureImporter:
         y: 384
         width: 128
         height: 128
-========
-      name: Boar Walk_0
-      rect:
-        serializedVersion: 2
-        x: 21
-        y: 197
-        width: 23
-        height: 47
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -224,18 +176,12 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       spriteID: 6f23aaeaabde92743b6e764e7373d24e
-========
-      spriteID: f821181154fc34829910db6ce5b1c39e
-      internalID: -1111334987
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_2
       rect:
         serializedVersion: 2
@@ -297,15 +243,12 @@ TextureImporter:
       weights: []
     - serializedVersion: 2
       name: Default Sprite Asset_5
-========
-      name: Boar Walk_1
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       rect:
         serializedVersion: 2
-        x: 85
-        y: 199
-        width: 23
-        height: 46
+        x: 128
+        y: 256
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -313,18 +256,12 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       spriteID: 40e7bb1e441a02942a5912eb1bd6beb0
-========
-      spriteID: d281afd1bf99941f2bedac60fef421b6
-      internalID: 985220663
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_6
       rect:
         serializedVersion: 2
@@ -332,36 +269,19 @@ TextureImporter:
         y: 256
         width: 128
         height: 128
-========
-      name: Boar Walk_2
-      rect:
-        serializedVersion: 2
-        x: 149
-        y: 197
-        width: 23
-        height: 47
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: 264af04cf7ba9a6499d6605e8546b922
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: 14b0d34a461fb44aaa59d424c044308d
-      internalID: 822484287
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_7
       rect:
         serializedVersion: 2
@@ -369,36 +289,19 @@ TextureImporter:
         y: 256
         width: 128
         height: 128
-========
-      name: Boar Walk_3
-      rect:
-        serializedVersion: 2
-        x: 213
-        y: 199
-        width: 23
-        height: 46
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: 5df87e7d9c18ccf4eab4728947f9d93c
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: 81b386a3c1f3844c9ba36468a537496a
-      internalID: -884730285
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_8
       rect:
         serializedVersion: 2
@@ -446,36 +349,19 @@ TextureImporter:
         y: 0
         width: 128
         height: 128
-========
-      name: Boar Walk_4
-      rect:
-        serializedVersion: 2
-        x: 3
-        y: 140
-        width: 58
-        height: 32
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: c22fab65c0b72cf43bad23754277ed43
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3977070bed51b4acf8a9680c74c20458
-      internalID: -356446187
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_13
       rect:
         serializedVersion: 2
@@ -483,36 +369,19 @@ TextureImporter:
         y: 0
         width: 128
         height: 128
-========
-      name: Boar Walk_5
-      rect:
-        serializedVersion: 2
-        x: 67
-        y: 141
-        width: 58
-        height: 32
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: e669cb3dece225c4c80a6260a92e44a4
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce3e022d53dc54fd6ace1d2cc7872b05
-      internalID: -1429785333
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_14
       rect:
         serializedVersion: 2
@@ -520,36 +389,19 @@ TextureImporter:
         y: 0
         width: 128
         height: 128
-========
-      name: Boar Walk_6
-      rect:
-        serializedVersion: 2
-        x: 131
-        y: 140
-        width: 58
-        height: 32
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: fc45a1c7b06b45d43aec543c9d13ac11
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: e31c2fe6c2dc5424b8dc044414525b60
-      internalID: -165813580
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       name: Default Sprite Asset_15
       rect:
         serializedVersion: 2
@@ -557,198 +409,14 @@ TextureImporter:
         y: 0
         width: 128
         height: 128
-========
-      name: Boar Walk_7
-      rect:
-        serializedVersion: 2
-        x: 195
-        y: 141
-        width: 58
-        height: 32
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
       tessellationDetail: -1
       bones: []
       spriteID: 81d0fca21c1e3dd46889168e33cda991
-========
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83194c18644fb4c1ca1c5ca2e8eba3a1
-      internalID: 1700665900
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_8
-      rect:
-        serializedVersion: 2
-        x: 21
-        y: 68
-        width: 23
-        height: 45
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 09f3813b3c2424ad4b8648f51cbe27d9
-      internalID: -936399578
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_9
-      rect:
-        serializedVersion: 2
-        x: 85
-        y: 70
-        width: 23
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1f39ec432813f45bc85fc5b3b35b9ce0
-      internalID: -1625476728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_10
-      rect:
-        serializedVersion: 2
-        x: 149
-        y: 68
-        width: 23
-        height: 45
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6388be367858945f8807a732dc30d744
-      internalID: 1126016580
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_11
-      rect:
-        serializedVersion: 2
-        x: 213
-        y: 70
-        width: 23
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 82ea47a89f99045c0ab391bbd0731c81
-      internalID: 57522932
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_12
-      rect:
-        serializedVersion: 2
-        x: 3
-        y: 12
-        width: 58
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f6386070b434e4063a3af0eb9c03698d
-      internalID: -392714586
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_13
-      rect:
-        serializedVersion: 2
-        x: 67
-        y: 13
-        width: 58
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 26c68aa4a435e456682bf2283b995d97
-      internalID: 777365837
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_14
-      rect:
-        serializedVersion: 2
-        x: 131
-        y: 12
-        width: 58
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c4a1d4bfdcff425f8f1be8861399227
-      internalID: -1580100317
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boar Walk_15
-      rect:
-        serializedVersion: 2
-        x: 195
-        y: 13
-        width: 58
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a1bbe65a4a6564242b3aef7623e74c9b
-      internalID: -441155730
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
       vertices: []
       indices: 
       edges: []
@@ -756,42 +424,14 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
     spriteID: 
-========
-    spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
     vertices: []
     indices: 
     edges: []
     weights: []
-<<<<<<<< HEAD:Assets/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
-========
-    secondaryTextures: []
-    nameFileIdTable:
-      Boar Walk_0: -1111334987
-      Boar Walk_1: 985220663
-      Boar Walk_10: 1126016580
-      Boar Walk_11: 57522932
-      Boar Walk_12: -392714586
-      Boar Walk_13: 777365837
-      Boar Walk_14: -1580100317
-      Boar Walk_15: -441155730
-      Boar Walk_2: 822484287
-      Boar Walk_3: -884730285
-      Boar Walk_4: -356446187
-      Boar Walk_5: -1429785333
-      Boar Walk_6: -165813580
-      Boar Walk_7: 1700665900
-      Boar Walk_8: -936399578
-      Boar Walk_9: -1625476728
-  mipmapLimitGroupName: 
-  pSDRemoveMatte: 0
->>>>>>>> origin/5thMergeTry:Assets/sprites/Boar Walk.png.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 

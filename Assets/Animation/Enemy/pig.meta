@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Animation/Enemy/pig.meta
 guid: 65356c0454b314c918beede9fe1865cd
-========
-guid: 8c372e60c2e4b48799c246ef42f242d0
->>>>>>>> origin/5thMergeTry:Assets/Animation/Player.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
