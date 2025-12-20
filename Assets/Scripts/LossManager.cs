@@ -98,30 +98,30 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         }
     }
 
-    public void ShowStageSelection(string title, string[] options)
+    public void ShowStageSelection(string[] options)
     {
-    choicePanel.SetActive(true);
-    titleText.text = title;
-
-        // 1. 일단 모든 버튼을 비활성화
-        for (int i = 0; i < selectionButtons.Length; i++)
+        if (choicePanel != null)
         {
-            selectionButtons[i].SetActive(false);
-        }
-
-        // 2. 전달받은 옵션 개수만큼만 버튼을 활성화하고 텍스트 변경
-        for (int i = 0; i < options.Length; i++)
-        {
-            if (i < selectionButtons.Length)
+            choicePanel.SetActive(true);
+        
+            for (int i = 0; i < selectionButtons.Length; i++)
             {
-                selectionButtons[i].SetActive(true);
-                buttonTexts[i].text = options[i];
+                selectionButtons[i].SetActive(false);
             }
-        }
 
-        // 플레이어 멈춤
-        PlayerController player = FindObjectOfType<PlayerController>();
-        if (player != null) player.SetCanMove(false);
+            for (int i = 0; i < options.Length; i++)
+            {
+                if (i < selectionButtons.Length)
+                {
+                    selectionButtons[i].SetActive(true);
+                    buttonTexts[i].text = options[i];
+                }
+            }
+
+            GameObject dialogueUI = GameObject.Find("DialogueCanvas");
+            if (dialogueUI != null) dialogueUI.SetActive(false);
+            if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(false);
+        }
     }
 
     public void OnSelectionOption(int index)
@@ -129,6 +129,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         string selectedOption = buttonTexts[index].text;
 
         if (selectedOption == "Lose Guidance") LoseGuidance();
+        else if (selectedOption == "Lose Color") LoseColor();
         else if (selectedOption == "Lose Sound") LoseSound();
         else if (selectedOption == "Lose Dialogue") LoseDialogue();
         else if (selectedOption == "Lose Vision") LoseVision();
@@ -136,9 +137,9 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         else if (selectedOption == "Stay here") { /* 아무것도 안 함 */ }
 
         choicePanel.SetActive(false);
-        PlayerController player = FindObjectOfType<PlayerController>();
-        if (player != null) player.SetCanMove(true);
+        if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
     }
+    
     public void LoseSpeed()
     {
         isSpeedLost = true;
