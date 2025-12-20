@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PigController : MonoBehaviour
 {
-    [SerializeField] private float chaseSpeed = 8f;
+    [SerializeField] private float chaseSpeed= 8f; 
 
     public int atk;
     public float attackDelay = 0.4f;
@@ -14,38 +14,72 @@ public class PigController : MonoBehaviour
     public bool isChasing;
     public bool isAlarmOn;
     public static System.Action OnGlobalAlarm;
+    public bool isChasing; 
+    public bool isAlarmOn; 
+    public static System.Action OnGlobalAlarm; //모든 몬스터가 듣는 알람 방송 채널
+
+  
+
+    public string AttackSound; 
+    public string GuardSound;  //Sound zone 소리 
+    //private AudioManager theAudio; 
+    
+    private Transform player; 
+    private bool isSoundZone; 
+    private bool isAttackZone; 
+    private Vector2 playerPos; 
+    private bool isPlayerNear; 
+    private float nextAttackTime; 
+    private Coroutine attackCoroutine; 
 
     public string AttackSound;
     public string GuardSound;
 
-    private Transform player;
-    private bool isSoundZone;
-    private bool isAttackZone;
-    private Coroutine attackCoroutine;
-
-    void Awake() {
-        animator = GetComponent<Animator>();
+    void Awake(){
+        animator = GetComponent<Animator>(); 
+    
     }
 
-    private void OnEnable() {
-        OnGlobalAlarm += ActivateAlarm;
+    private void OnEnable(){
+        OnGlobalAlarm += ActivateAlarm; 
     }
     private void OnDisable() {
-        OnGlobalAlarm -= ActivateAlarm;
+        OnGlobalAlarm -= ActivateAlarm; 
     }
 
-    private void ActivateAlarm() {
-        if (!isChasing) {
-            StartCoroutine(ChasePlayerRoutine());
-            Debug.Log($"{gameObject.name}: 알람이 울려 돼지를 깨웠습니다.");
+    private void ActivateAlarm(){
+        if(!isChasing){
+            StartCoroutine(ChasePlayerRoutine()); 
+            Debug.Log($"{gameObject.name}: 알람이 울려 돼지를 깨웠습니다."); 
+
         }
+       
+        //애니메이션 추가하기 
     }
 
-    private IEnumerator ChasePlayerRoutine() {
-        isChasing = true;
-        isAlarmOn = true;
-        
-        if (animator != null) animator.SetBool("Run", true);
+    private IEnumerator ChasePlayerRoutine(){
+        isChasing = true; 
+        isAlarmOn = true; 
+
+        float duration = 1f; 
+        float timer = 0f;
+
+        while(timer < duration){
+            if(PlayerController.Instance != null){
+                Vector3 targetPos = PlayerController.Instance.transform.position; 
+
+                transform.position = Vector3.MoveTowards(
+                    transform.position, targetPos, chaseSpeed * Time.deltaTime
+                );
+            }
+            timer += Time.deltaTime; 
+            yield return null; //다음 프레임까지 대기 
+        }
+
+        isChasing = false; 
+        isAlarmOn = false; 
+        Debug.Log($"{gameObject.name} : 돼지 다시 자 "); 
+    }
 
         float duration = 1f;
         float timer = 0f;
