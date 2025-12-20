@@ -568,6 +568,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 3
   gridSize: 1
+  backSprite: {fileID: 21300000, guid: 99003157201f94d4da97aa869f9ca474, type: 3}
   interactionRange: 2
   interactableLayer:
     serializedVersion: 2

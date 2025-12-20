@@ -1325,7 +1325,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1750143399}
-  smoothSpeed: 0.125
   offset: {x: 0, y: 0, z: -10}
   autoFindPlayer: 1
   useBounds: 0
@@ -3267,12 +3266,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  acceleration: 4
-  deceleration: 4
+  gridSize: 1
+  backSprite: {fileID: 21300000, guid: 99003157201f94d4da97aa869f9ca474, type: 3}
   interactionRange: 2
   interactableLayer:
     serializedVersion: 2
     m_Bits: 8
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!4 &1750143399
 Transform:
   m_ObjectHideFlags: 0
@@ -3448,6 +3450,8 @@ MonoBehaviour:
   miniGameUIPanel: {fileID: 896933384}
   hitCountText: {fileID: 609373455}
   timeRemainingText: {fileID: 878046877}
+  autoFindUIPanel: 1
+  uiPanelName: MiniGamePanel
   successMessage: "\uC548\uC815\uD654 \uC7A5\uCE58\uAC00 \uAE68\uC84C\uB2E4. \uB098\uC544\uAC00\uC790."
   failureMessage: "\uC548\uC815\uD654 \uC7A5\uCE58 \uD574\uC81C\uC5D0 \uC2E4\uD328\uD588\uB2E4.
     \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uC790."

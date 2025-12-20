@@ -269,6 +269,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        
         // IntroScene에서는 Player 비활성화
         if (scene.name == "IntroScene")
         {
@@ -276,11 +277,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
         
-        // 다른 씬에서는 Player 활성화
-        if (!gameObject.activeSelf)
-        {
-            gameObject.SetActive(true);
-        }
+        // SpriteRenderer가 비어있을 수 있으므로 다시 체크
+    
         
         // 새 씬이 로드되면 카메라가 Player를 따라가도록 설정
         CameraFollow cameraFollow = FindObjectOfType<CameraFollow>();
