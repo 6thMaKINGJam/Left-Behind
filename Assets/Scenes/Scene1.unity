@@ -643,8 +643,12 @@ PrefabInstance:
       value: "\uC54C \uC218 \uC5C6\uB294 \uC0C1\uC790"
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: f51652090995c4e7d8371e1cee2470e7, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: showPortrait
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.size
@@ -1618,8 +1622,12 @@ PrefabInstance:
       value: "\uC54C \uC218 \uC5C6\uB294 \uC0C1\uC790"
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: b2cb081620ee145e5afcd7d1613ed54f, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: showPortrait
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.data[0]
@@ -1849,19 +1857,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8198442159987358607, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_Color.b
-      value: 0.46226418
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198442159987358607, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_Color.g
-      value: 0.46226418
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198442159987358607, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_Color.r
-      value: 0.46226418
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8198442159987358607, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
       propertyPath: m_SortingOrder
-      value: 10
+      value: 40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
