@@ -83,6 +83,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         }
     }
 
+<<<<<<< Updated upstream
     public void ShowLossSelection()
     {
         if (choicePanel != null)
@@ -96,6 +97,76 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
         PlayerController player = FindObjectOfType<PlayerController>();
         if (player != null) player.SetCanMove(false);
         }
+=======
+public void ShowLossSelection()
+{
+    Debug.Log("[LossManager] 선택창을 생략하고 즉시 다음 스테이지로 이동합니다.");
+
+    // 상실 로직을 자동으로 적용하고 싶다면 여기에 추가 (예: 무작위 상실 또는 순차 상실)
+    // 지금은 단순히 다음 스테이지로만 넘깁니다.
+
+    if (StageManager.Instance != null)
+    {
+        StageManager.Instance.LoadNextStage();
+    }
+    else
+    {
+        Debug.LogError("[LossManager] StageManager를 찾을 수 없어 다음 씬으로 넘어갈 수 없습니다.");
+    }
+}
+
+    // public void ShowLossSelection()
+    // {
+    //     Debug.Log("[LossManager] ShowLossSelection() 호출됨");
+        
+    //     // ChoicePanel이 없으면 다시 찾기
+    //     if (choicePanel == null)
+    //     {
+    //         Debug.Log("[LossManager] ChoicePanel을 찾는 중...");
+    //         RefreshUIReferences();
+    //     }
+
+    //     // ChoicePanel을 찾지 못했으면 경고
+    //     if (choicePanel == null)
+    //     {
+    //         Debug.LogError("[LossManager] ChoicePanel을 찾을 수 없습니다. PersistentScene에 ChoiceCanvas가 있는지 확인하세요.");
+    //         // ChoicePanel이 없어도 다음 스테이지로 진행
+    //         if (StageManager.Instance != null)
+    //         {
+    //             StageManager.Instance.LoadNextStage();
+    //         }
+    //         return;
+    //     }
+
+    //     List<string> options = new List<string>();
+
+    //     int stageNumber = StageManager.Instance.GetCurrentStageNumber();
+    //     Debug.Log($"[LossManager] 현재 스테이지 번호: {stageNumber}");
+
+    //     if (stageNumber >= 2) AddOptionIfAvailable(options, isGuidanceLost, "안내 상실");
+    //     if (stageNumber >= 3)
+    //     {
+    //         AddOptionIfAvailable(options, isSoundLost, "소리 상실");
+    //         AddOptionIfAvailable(options, isColorLost, "색감 상실");
+    //     }
+    //     if (stageNumber >= 4) AddOptionIfAvailable(options, isDialogueLost, "대화 상실");
+    //     if (stageNumber >= 5) AddOptionIfAvailable(options, isVisionLost, "시야 상실");
+    //     if (stageNumber >= 6) AddOptionIfAvailable(options, isSpeedLost, "이동능력 감소");
+
+    //     if (options.Count == 0 && stageNumber < 2) {
+    //         Debug.Log("[LossManager] 선택할 옵션이 없어 바로 다음 스테이지로 이동합니다.");
+    //         StageManager.Instance.LoadNextStage();
+    //         return;
+    //     }
+
+    //     options.Add("아무것도 잃지 않고 머무르기");
+    //     ShowStageSelection(options.ToArray());
+    // }
+
+    private void AddOptionIfAvailable(List<string> options, bool isLost, string optionName)
+    {
+        if (!isLost) options.Add(optionName);
+>>>>>>> Stashed changes
     }
 
     public void ShowStageSelection(string[] options)
