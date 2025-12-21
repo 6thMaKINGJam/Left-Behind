@@ -1454,6 +1454,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1862534517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1862534519}
+  - component: {fileID: 1862534518}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1862534518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862534517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be9337198a4242e58bd6868e5b7e724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sounds:
+  - name: BGM_Stage1
+    clip: {fileID: 8300000, guid: f33457604ca3d484e8b2ca6b06c28ca8, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Stage2
+    clip: {fileID: 8300000, guid: 7f4eed834dba30644994822624e0db9e, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Stage3
+    clip: {fileID: 8300000, guid: 2ef9c68985e6e4745befd0f51ba76558, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Stage4
+    clip: {fileID: 8300000, guid: b223df3f56d1b5847aa510efd9fa4050, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Stage5
+    clip: {fileID: 8300000, guid: 3b2b48067b8af7d4eb6b3dece18d8163, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Stage6
+    clip: {fileID: 8300000, guid: 36ed1c93603c55748aeeb3ffb94d8825, type: 3}
+    volume: 1
+    loop: 1
+  - name: BGM_Ending
+    clip: {fileID: 8300000, guid: 36ed1c93603c55748aeeb3ffb94d8825, type: 3}
+    volume: 1
+    loop: 1
+--- !u!4 &1862534519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862534517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 390.3333, y: 219.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1915848384
 GameObject:
   m_ObjectHideFlags: 0
@@ -2104,3 +2177,4 @@ SceneRoots:
   - {fileID: 1663040695}
   - {fileID: 112356222}
   - {fileID: 1238931761}
+  - {fileID: 1862534519}
