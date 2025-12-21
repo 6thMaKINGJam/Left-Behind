@@ -216,19 +216,14 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     private void ApplySoundLoss()
     {
-        if (AudioManager.instance != null)
+        GameObject bgm = GameObject.Find("BGMPlayer");
+        if (bgm != null && bgm.TryGetComponent<AudioSource>(out AudioSource source))
         {
-            AudioManager.instance.StopAll();
-            Debug.Log("소리 상실: AudioManager를 통해 모든 사운드를 정지했습니다.");
-        }
-        else
+            source.Stop();
+            Debug.Log("소리 상실: 배경음악(BGM)이 정지되었습니다.");
+        } else
         {
-            // 혹시 모르니 기존 방식도 남겨둠
-            GameObject bgm = GameObject.Find("BGMPlayer");
-            if (bgm != null && bgm.TryGetComponent<AudioSource>(out AudioSource source))
-            {
-                source.Stop();
-            }
+            Debug.LogWarning("BGMPlayer를 찾을 수 없거나 AudioSource가 없습니다.");
         }
     }
 
