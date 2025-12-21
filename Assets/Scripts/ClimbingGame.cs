@@ -9,7 +9,7 @@ public class ClimbingGame : MonoBehaviour
     public float upwardForce = 1.5f;
     public float targetY = 10.0f;
     public float failY = -5.0f;
-    public string nextSceneName = "PersistentScene";
+    public string nextSceneName = "Scene6";
     public string activeSceneName = "Scene5"; 
 
     [Header("스프라이트 설정")]
@@ -111,7 +111,7 @@ public class ClimbingGame : MonoBehaviour
         if (!resultText.text.Contains("성공"))
         {
             // 실패 시 씬 재시작 (Start에서 다시 모든 게 초기화됨)
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Additive);
         } 
         else
         {
@@ -133,8 +133,20 @@ public class ClimbingGame : MonoBehaviour
                 {
                     rb.simulated = true;
                 }
+
+                if (StageManager.Instance != null)
+                {
+                    Debug.Log("ClimbingGame: StageManager를 통해 다음 스테이지로 이동 시도");
+                    StageManager.Instance.ProceedNext(); // LossManager가 있다면 거쳐가고, 없다면 LoadNextStage 호출함
+                }
+                else
+                {
+                    // 백업용 (StageManager가 없을 때만)
+                    SceneManager.LoadScene(nextSceneName);
+                }
             }
-            SceneManager.LoadScene(nextSceneName);
+            //SceneManager.LoadScene(nextSceneName);
+
         }
     }
 

@@ -21,7 +21,7 @@ public class MinigameUIManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            //DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
             
             // 즉시 UI 비활성화 (Awake에서 처리)
@@ -115,5 +115,7 @@ public class MinigameUIManager : MonoBehaviour
             miniGameUIPanel.SetActive(false);
         }
     }
+
+    
 }
 
