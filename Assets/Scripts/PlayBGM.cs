@@ -8,13 +8,16 @@ public class PlayBGM : MonoBehaviour
     {
         if (AudioManager.instance != null)
         {
-            // 1. 일단 모든 소리를 정지시킨다 (Stage1 브금 포함)
-            AudioManager.instance.StopAll();
+            // [중요] LossManager를 확인해서 이미 소리를 잃었다면 재생하지 않고 리턴!
+            if (LossManager.Instance != null && LossManager.Instance.isSoundLost)
+            {
+                AudioManager.instance.StopAll();
+                Debug.Log("소리 상실 상태이므로 BGM을 재생하지 않습니다.");
+                return;
+            }
 
-            // 2. 그 다음 현재 씬의 브금을 재생한다
+            AudioManager.instance.StopAll();
             AudioManager.instance.Play(bgmName);
-            
-            Debug.Log($"[BGM] 기존 사운드 중지 후 '{bgmName}' 재생 시작");
         }
     }
 }
