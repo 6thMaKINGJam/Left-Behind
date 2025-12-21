@@ -427,7 +427,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 1a60aff9b0920499594e31ef24fcac02, type: 3}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: showPortrait
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.size
@@ -643,8 +643,12 @@ PrefabInstance:
       value: "\uC54C \uC218 \uC5C6\uB294 \uC0C1\uC790"
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 8e7fdb4ae955dc945a5778674a3f5773, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: showPortrait
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.size
@@ -1746,8 +1750,12 @@ PrefabInstance:
       value: "\uC54C \uC218 \uC5C6\uB294 \uC0C1\uC790"
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 3b9db85484b98b7439b046d9810babb0, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: showPortrait
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.data[0]

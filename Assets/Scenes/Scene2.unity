@@ -188,19 +188,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: npcName
-      value: "\uC5F4\uB9AC\uC9C0 \uC54A\uB294 \uC0C1\uC790"
+      value: "\uC218\uD504\uAC00 \uB4E4\uC5B4\uC788\uB294 \uBCD1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 325817c92dae0514ca76598547adee58, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: showPortrait
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.data[0]
-      value: "\uC9C0\uAE08\uC740 \uC5F4\uB9AC\uC9C0 \uC54A\uB294\uB2E4. "
+      value: "\uB204\uAD70\uAC00\uC758 \uC810\uC2EC\uC774\uC5C8\uC744\uC9C0\uB3C4
+        \uBAA8\uB978\uB2E4."
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.data[1]
-      value: "\uB098\uC911\uC5D0\uB3C4 \uC5F4\uB9B4 \uAC83 \uAC19\uC9C0\uB294 \uC54A\uB2E4."
+      value: ......
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: dialogueLines.Array.data[2]
+      value: "\uB530\uB73B\uD558\uACE0 \uB9DB\uC788\uC5C8\uB2E4."
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -393,6 +406,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StageExit
       objectReference: {fileID: 0}
+    - target: {fileID: 8198442159987358607, guid: 645ab4f3863d5469597590dba9940c0b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 15409b445393e412995786126ff95192, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -680,6 +697,10 @@ PrefabInstance:
       value: "\uBC18\uCBE4 \uBA39\uB2E4 \uB0A8\uC740 \uC0AC\uACFC"
       objectReference: {fileID: 0}
     - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
+      propertyPath: npcPortrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 1a60aff9b0920499594e31ef24fcac02, type: 3}
+    - target: {fileID: 8214618962812946635, guid: 107044e2e06e541ab89f54342e590dca, type: 3}
       propertyPath: dialogueLines.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -725,6 +746,18 @@ PrefabInstance:
     - target: {fileID: 3387035597863921872, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
       propertyPath: m_Name
       value: NPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508107823485821873, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b88bb4d9ac3eafc46869522a7970df69, type: 3}
+    - target: {fileID: 7447064097394608895, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7447064097394608895, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7447064097394608895, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
       propertyPath: m_LocalPosition.x
