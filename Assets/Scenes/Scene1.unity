@@ -892,12 +892,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 483365459592144125, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
       propertyPath: dialogueLines.Array.data[4]
-      value: "\uD558\uC9C0\uB9CC \uC815\uB9D0 \uC6D0\uD55C\uB2E4\uBA74... \uB3D9\uCABD\uC5D0
+      value: "\uD558\uC9C0\uB9CC \uC815\uB9D0 \uC6D0\uD55C\uB2E4\uBA74... \uBD81\uCABD\uC5D0
         \uAE38\uC774 \uC788\uC744\uC9C0\uB3C4 \uBAB0\uB77C."
       objectReference: {fileID: 0}
     - target: {fileID: 483365459592144125, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
       propertyPath: dialogueLines.Array.data[5]
-      value: "\uC218\uC0C1\uD55C \uC218\uD480\uC744 \uC870\uC0AC\uD574\uBD10."
+      value: "\uC218\uC0C1\uD55C \uB369\uAD74\uC744 \uC870\uC0AC\uD574\uBD10."
       objectReference: {fileID: 0}
     - target: {fileID: 3387035597863921872, guid: 261a9b86f13931244b85d59946f3d886, type: 3}
       propertyPath: m_Name
