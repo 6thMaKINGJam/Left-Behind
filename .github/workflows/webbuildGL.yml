@@ -32,16 +32,33 @@ jobs:
           lfs: true
           fetch-depth: 0
 
-      # 2. Unity 라이선스 활성화 (.alf 파일 사용 또는 자동 활성화)
+      # 2. Unity 라이선스 요청 파일 생성
+      - name: Request Unity License
+        uses: game-ci/unity-request-activation-file@v2
+        id: getLicense
+        continue-on-error: false
+          
+      # 3. 생성된 .alf 파일 찾기
+      - name: Find activation file
+        id: findAlf
+        run: |
+          ALF_FILE=$(find . -name "*.alf" -type f | head -n 1)
+          if [ -z "$ALF_FILE" ]; then
+            echo "Error: .alf file not found"
+            exit 1
+          fi
+          echo "filePath=$ALF_FILE" >> $GITHUB_OUTPUT
+          echo "Found .alf file: $ALF_FILE"
+          
+      # 4. Unity 라이선스 활성화
       - name: Activate Unity License
         uses: game-ci/unity-activate@v2
         id: license
         with:
           unityVersion: 2022.3.62f3
-          # secrets.UNITY_LICENSE에 .alf 파일 내용이 있다면 주석을 해제하고 사용
-          # file: ${{ secrets.UNITY_LICENSE }}
+          file: ${{ steps.findAlf.outputs.filePath }}
           
-      # 3. Unity 빌드
+      # 5. Unity 빌드
       - name: Build Unity WebGL
         uses: game-ci/unity-builder@v4
         env:
@@ -52,7 +69,7 @@ jobs:
           buildName: LeftBehind-WebGL
           buildsPath: build
           
-      # 4. 빌드 아티팩트 업로드
+      # 6. 빌드 아티팩트 업로드
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
