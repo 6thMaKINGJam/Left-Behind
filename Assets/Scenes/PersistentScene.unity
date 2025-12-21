@@ -644,8 +644,8 @@ MonoBehaviour:
   - Scene2
   - 3
   - Scene4
-  - Scene5
   - Scene6
+  - EndingScene
 --- !u!4 &607436236
 Transform:
   m_ObjectHideFlags: 0

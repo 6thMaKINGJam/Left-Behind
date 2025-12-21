@@ -10,7 +10,7 @@ public class StageManager : MonoBehaviour
 
     [Header("스테이지 순서(씬 이름 입력)")]
     [SerializeField] private string introSceneName = "IntroScene";
-    [SerializeField] private List<string> stageOrder = new List<string> { "Scene1", "Scene2", "Scene3", "Scene4", "Scene5" };
+    [SerializeField] private List<string> stageOrder = new List<string> { "Scene1", "Scene2", "Scene3", "Scene4", "Scene5", "Scene6" };
     
     private int currentStageIndex = -1; // -1은 IntroScene, 0부터가 Scene1
     
@@ -165,8 +165,9 @@ public class StageManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("[StageManager] 모든 스테이지를 완료했습니다.");
-            // EndingScene이 있다면 여기서 처리 가능
+            Debug.Log("[StageManager] 모든 스테이지를 완료했습니다. EndingScene으로 이동합니다.");
+            // Scene6 완료 후 EndingScene으로 이동 (Single 모드로 로드하여 PersistentScene 언로드)
+            StartCoroutine(LoadEndingSceneRoutine());
         }
     }
 
@@ -283,6 +284,49 @@ public class StageManager : MonoBehaviour
                 Debug.Log("[StageManager] Scene1 시작: Scene1IntroSequence가 플레이어 이동을 제어합니다.");
             }
         }
+    }
+    
+    /// <summary>
+    /// EndingScene을 Single 모드로 로드 (PersistentScene 언로드)
+    /// </summary>
+    private IEnumerator LoadEndingSceneRoutine()
+    {
+        Debug.Log("[StageManager] EndingScene 로드 시작 (Single 모드)");
+        
+        // 현재 활성 씬 언로드 (Scene6)
+        Scene currentActiveScene = SceneManager.GetActiveScene();
+        if (currentActiveScene.name != "PersistentScene" && currentActiveScene.isLoaded)
+        {
+            Debug.Log($"[StageManager] 현재 씬 언로드 중: {currentActiveScene.name}");
+            yield return SceneManager.UnloadSceneAsync(currentActiveScene);
+        }
+        
+        // PersistentScene도 언로드 (EndingScene에서는 필요 없음)
+        Scene persistentScene = SceneManager.GetSceneByName("PersistentScene");
+        if (persistentScene.isLoaded)
+        {
+            Debug.Log("[StageManager] PersistentScene 언로드 중");
+            yield return SceneManager.UnloadSceneAsync(persistentScene);
+        }
+        
+        // EndingScene을 Single 모드로 로드 (모든 씬 언로드 후 새로 로드)
+        Debug.Log("[StageManager] EndingScene 로드 중 (Single 모드)");
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync("EndingScene", LoadSceneMode.Single);
+        
+        if (loadOperation == null)
+        {
+            Debug.LogError("[StageManager] EndingScene 씬 로드 작업을 생성할 수 없습니다.");
+            yield break;
+        }
+        
+        loadOperation.allowSceneActivation = true;
+        
+        while (!loadOperation.isDone)
+        {
+            yield return null;
+        }
+        
+        Debug.Log("[StageManager] EndingScene 로드 완료");
     }
     
     /// <summary>
