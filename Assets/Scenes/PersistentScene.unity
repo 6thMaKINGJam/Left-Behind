@@ -523,7 +523,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 731541101}
         m_TargetAssemblyTypeName: ClimbingGame, Assembly-CSharp
         m_MethodName: OnResultButtonClick
         m_Mode: 1
