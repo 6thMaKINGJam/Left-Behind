@@ -63,14 +63,24 @@ public class PlayerController : MonoBehaviour
     
     void Update()
     {
-        if (!isMoving && canMove)
-        {
-            HandleInput();
-        }
-        
-        CheckForInteractables();
-        HandleInteraction();
+      
+    // 현재 씬이 Scene5라면 일반적인 조작을 완전히 차단
+    if (SceneManager.GetActiveScene().name == "Scene5")
+    {
+        isMoving = false; // 이동 상태 강제 초기화
+        if (animator != null) animator.SetBool("Walking", false);
+        return; 
     }
+
+    if (!isMoving && canMove)
+    {
+        HandleInput();
+    }
+    
+    CheckForInteractables();
+    HandleInteraction();
+    }
+    
     
    
     
