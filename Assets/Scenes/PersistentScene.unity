@@ -911,6 +911,7 @@ MonoBehaviour:
   - Scene2
   - 3
   - Scene4
+  - Scene5
   - Scene6
   - EndingScene
 --- !u!4 &607436236
@@ -1179,7 +1180,6 @@ MonoBehaviour:
   resultPanel: {fileID: 2136946905}
   resultText: {fileID: 1880683726}
   buttonText: {fileID: 460539616}
-  animator: {fileID: 0}
 --- !u!114 &731541102
 MonoBehaviour:
   m_ObjectHideFlags: 0
