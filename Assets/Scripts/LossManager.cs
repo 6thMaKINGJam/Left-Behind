@@ -216,21 +216,25 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
 
     private void ApplySoundLoss()
     {
+        // 1. AudioManager가 있다면 먼저 처리
         if (AudioManager.instance != null)
         {
             AudioManager.instance.StopAll();
-            Debug.Log("소리 상실: AudioManager를 통해 모든 사운드를 정지했습니다.");
         }
-        else
+
+        // 2. 현재 씬에 존재하는 모든 AudioSource를 찾아서 뮤트(Mute) 처리
+        // 정지(Stop)보다 뮤트가 효율적인 이유는, 씬 로드 직후 발생하는 소리도 막을 수 있기 때문입니다.
+        AudioSource[] allAudioSources = FindObjectsOfType<AudioSource>();
+        foreach (AudioSource source in allAudioSources)
         {
-            // 혹시 모르니 기존 방식도 남겨둠
-            GameObject bgm = GameObject.Find("BGMPlayer");
-            if (bgm != null && bgm.TryGetComponent<AudioSource>(out AudioSource source))
-            {
-                source.Stop();
-            }
+            source.mute = true; 
+            // 또는 source.Stop(); 을 사용할 수 있지만, 
+            // 'Play On Awake' 설정된 소스들을 막으려면 mute가 더 확실합니다.
         }
+
+        Debug.Log($"소리 상실 적용: {allAudioSources.Length}개의 AudioSource를 뮤트했습니다.");
     }
+
 
     public void ShowLossSelection()
     {
@@ -324,19 +328,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
                     }
                 }
             }
-            /*else
-            {
-                Debug.LogError("[LossManager] selectionButtons 또는 buttonTexts가 할당되지 않았습니다. Inspector에서 확인하세요.");
-            }
-
-            // DialogueCanvas 숨기기 (PersistentScene에 있으면 항상 찾을 수 있음)
-            GameObject dialogueCanvas = GameObject.Find("DialogueCanvas");
-            if (dialogueCanvas != null)
-            {
-                dialogueCanvas.SetActive(false);
-                Debug.Log("[LossManager] DialogueCanvas 숨김");
-            }*/
-            
+        
             // 플레이어 이동 비활성화
             if (PlayerController.Instance != null)
             {
@@ -374,20 +366,7 @@ public TMPro.TextMeshProUGUI[] buttonTexts;
                 PlayerController.Instance.SetCanMove(true);
         }
 
-        /*if (StageManager.Instance != null)
-        {
-            StageManager.Instance.LoadNextStage();
-        }
-
-    // 플레이어 이동 제한 해제
-    if (PlayerController.Instance != null)
-    {
-        PlayerController.Instance.SetCanMove(true);
     }
-        //StageManager.Instance.LoadNextStage();
-        
-        //if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
-    */}
     
     public void LoseSpeed()
     {
