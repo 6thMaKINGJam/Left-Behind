@@ -1,0 +1,62 @@
+name: WebGL Build 🌐
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'Assets/**'
+      - 'ProjectSettings/**'
+      - 'Packages/**'
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - 'Assets/**'
+      - 'ProjectSettings/**'
+      - 'Packages/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build WebGL
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. 체크아웃
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      # 2. Unity 라이선스 활성화 (.alf 파일 사용 또는 자동 활성화)
+      - name: Activate Unity License
+        uses: game-ci/unity-activate@v2
+        id: license
+        with:
+          unityVersion: 2022.3.62f3
+          # secrets.UNITY_LICENSE에 .alf 파일 내용이 있다면 주석을 해제하고 사용
+          # file: ${{ secrets.UNITY_LICENSE }}
+          
+      # 3. Unity 빌드
+      - name: Build Unity WebGL
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ steps.license.outputs.license }}
+        with:
+          unityVersion: 2022.3.62f3
+          targetPlatform: WebGL
+          buildName: LeftBehind-WebGL
+          buildsPath: build
+          
+      # 4. 빌드 아티팩트 업로드
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebGL-Build
+          path: build/WebGL/*
+          retention-days: 30
+

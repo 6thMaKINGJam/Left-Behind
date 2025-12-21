@@ -1,21 +1,72 @@
-name: Unity License Activation 🔑
+name: GameCI Template 🎮
 
 on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  
+env:
+  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
 jobs:
-  activation:
-    name: Generate .alf file 📄
+  checkLicense:
+    name: Check for the Unity license ☑️
     runs-on: ubuntu-latest
     steps:
-      - name: Request activation file
-        uses: game-ci/unity-request-activation-file@v2
-        with:
-          unityEmail: ${{ secrets.UNITY_EMAIL }}
-          unityPassword: ${{ secrets.UNITY_PASSWORD }}
+      - name: Fail - No license ☠️
+        if: ${{ !startsWith(env.UNITY_LICENSE, '<') }}
+        run: exit 1
+        
+  buildWebGL:
+    name: Build WebGL 🔨
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Upload activation file
+      - name: Restore Library cache
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-build-WebGL
+          restore-keys: |
+            Library-build-
+            Library-
+          
+      - name: Build WebGL 🛠
+        uses: game-ci/unity-builder@v4
+        with:
+          targetPlatform: WebGL
+          
+          
+      - name: Save Build on build/WebGL folder 💾
         uses: actions/upload-artifact@v4
         with:
-          name: activation-file
-          path: ./*.alf
+          name: build-WebGL
+          path: build/WebGL
+
+  deployPages:
+    needs: buildWebGL
+    name: Deploy to Github Pages 🚀
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-WebGL
+          path: build
+
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@4.1.4
+        with:
+          branch: gh-pages
+          folder: build/WebGL
